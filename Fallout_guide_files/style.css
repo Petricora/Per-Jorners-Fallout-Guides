@@ -28,6 +28,10 @@
   --kbd-background: #3a3d37;
   --kbd-border: #8b8f86;
 
+  color-scheme: dark;
+}
+
+.dark body {
   background: #1e201c;
   color: #ffffff;
 }
