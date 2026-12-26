@@ -273,6 +273,18 @@ td {
   }
 }
 
+/* Keeps tables with very short contents from looking cramped */
+.roomy {
+  min-width: min(100%, 24rem);
+}
+
+/* Cells with longer text, which would make the table too wide on phones */
+.wrap {
+  min-width: 8rem;
+  white-space: normal;
+  text-align: left;
+}
+
 tbody th {
   text-align: left;
   font-weight: normal;
