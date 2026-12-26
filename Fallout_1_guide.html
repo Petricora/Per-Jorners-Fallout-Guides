@@ -19,8 +19,19 @@
 
 <body>
   <main class="container">
-    <a class="btn-to-top" href="#contents">To Index</a>
-    <button type="button" id="themeButton" class="btn">Use dark theme</button>
+    <div class="floating-controls">
+      <button type="button" class="btn" popovertarget="displayMenu">Display</button>
+      <a class="btn" href="#contents">To Index</a>
+    </div>
+    <div id="displayMenu" class="display-menu" role="dialog" aria-label="Display settings" popover>
+      <fieldset>
+        <legend>Theme</legend>
+        <label><input type="radio" name="theme" value="system" checked> System</label>
+        <label><input type="radio" name="theme" value="light"> Light</label>
+        <label><input type="radio" name="theme" value="dark"> Dark</label>
+      </fieldset>
+      <label><input type="checkbox" name="pattern" checked> Background pattern</label>
+    </div>
 
     <header>
       <h1>The Nearly Ultimate Fallout Guide</h1>
@@ -1221,112 +1232,114 @@
         may be replaced by a more severe one.
       </p>
 
-      <table>
-        <caption>
-          Here's a list of the penalties you may suffer. The rem figures are
-          rough approximations.
-        </caption>
-        <colgroup>
-          <col>
-          <col>
-          <col class="tabular">
-          <col class="tabular">
-          <col class="tabular">
-          <col class="tabular">
-          <col class="tabular">
-          <col class="tabular">
-          <col class="tabular">
-          <col class="tabular">
-        </colgroup>
-        <thead>
-          <tr>
-            <th scope="col">Rem</th>
-            <th scope="col">Message</th>
-            <th scope="col">HR</th>
-            <th scope="col">CHP</th>
-            <th scope="col">ST</th>
-            <th scope="col">PE</th>
-            <th scope="col">EN</th>
-            <th scope="col">CH</th>
-            <th scope="col">IN</th>
-            <th scope="col">AG</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>&gt;0</td>
-            <td>"very nauseous"</td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>&gt;150</td>
-            <td>"slightly fatigued"</td>
-            <td></td>
-            <td></td>
-            <td>-1</td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>&gt;300</td>
-            <td>"vomiting does not stop"</td>
-            <td>-3</td>
-            <td></td>
-            <td>-1</td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td>-1</td>
-          </tr>
-          <tr>
-            <td>&gt;450</td>
-            <td>"hair is falling out"</td>
-            <td>-5</td>
-            <td>-5</td>
-            <td>-2</td>
-            <td></td>
-            <td>-1</td>
-            <td></td>
-            <td></td>
-            <td>-2</td>
-          </tr>
-          <tr>
-            <td>&gt;600</td>
-            <td>"skin is falling off"</td>
-            <td>-10</td>
-            <td>-15</td>
-            <td>-4</td>
-            <td>-3</td>
-            <td>-3</td>
-            <td>-3</td>
-            <td>-1</td>
-            <td>-5</td>
-          </tr>
-          <tr>
-            <td>&gt;1000</td>
-            <td>"intense agony"</td>
-            <td>-10</td>
-            <td>-20</td>
-            <td>-6</td>
-            <td>-5</td>
-            <td>-5</td>
-            <td>-5</td>
-            <td>-3</td>
-            <td>-6</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table>
+          <caption>
+            Here's a list of the penalties you may suffer. The rem figures are
+            rough approximations.
+          </caption>
+          <colgroup>
+            <col>
+            <col>
+            <col class="tabular">
+            <col class="tabular">
+            <col class="tabular">
+            <col class="tabular">
+            <col class="tabular">
+            <col class="tabular">
+            <col class="tabular">
+            <col class="tabular">
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Rem</th>
+              <th scope="col">Message</th>
+              <th scope="col">HR</th>
+              <th scope="col">CHP</th>
+              <th scope="col">ST</th>
+              <th scope="col">PE</th>
+              <th scope="col">EN</th>
+              <th scope="col">CH</th>
+              <th scope="col">IN</th>
+              <th scope="col">AG</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>&gt;0</td>
+              <td>"very nauseous"</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>&gt;150</td>
+              <td>"slightly fatigued"</td>
+              <td></td>
+              <td></td>
+              <td>-1</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>&gt;300</td>
+              <td>"vomiting does not stop"</td>
+              <td>-3</td>
+              <td></td>
+              <td>-1</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>-1</td>
+            </tr>
+            <tr>
+              <td>&gt;450</td>
+              <td>"hair is falling out"</td>
+              <td>-5</td>
+              <td>-5</td>
+              <td>-2</td>
+              <td></td>
+              <td>-1</td>
+              <td></td>
+              <td></td>
+              <td>-2</td>
+            </tr>
+            <tr>
+              <td>&gt;600</td>
+              <td>"skin is falling off"</td>
+              <td>-10</td>
+              <td>-15</td>
+              <td>-4</td>
+              <td>-3</td>
+              <td>-3</td>
+              <td>-3</td>
+              <td>-1</td>
+              <td>-5</td>
+            </tr>
+            <tr>
+              <td>&gt;1000</td>
+              <td>"intense agony"</td>
+              <td>-10</td>
+              <td>-20</td>
+              <td>-6</td>
+              <td>-5</td>
+              <td>-5</td>
+              <td>-5</td>
+              <td>-3</td>
+              <td>-6</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <p>
         You will expire from your condition if any of these stats except for
@@ -5526,103 +5539,105 @@
         with depending on your tag skills.
       </div>
 
-      <table>
-        <caption>
-          Armour:
-        </caption>
-        <colgroup>
-          <col>
-          <col>
-          <col class="tabular">
-          <col class="tabular">
-          <col class="tabular">
-          <col class="tabular">
-        </colgroup>
-        <thead>
-          <tr>
-            <th scope="col">Name</th>
-            <th scope="col">Location</th>
-            <th scope="col">AC</th>
-            <th scope="col">DT</th>
-            <th scope="col">DR</th>
-            <th scope="col">Rad. Resist.</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Robes</td>
-            <td>Hub (hospital), Boneyard (library)</td>
-            <td>5</td>
-            <td>0</td>
-            <td>20</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Leather Jacket</td>
-            <td>Shady Sands (Ian), Vault 15</td>
-            <td>8</td>
-            <td>0</td>
-            <td>20</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Leather Armor</td>
-            <td>Raiders</td>
-            <td>15</td>
-            <td>2</td>
-            <td>25</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Metal Armor</td>
-            <td>Raiders (Garl), Junktown (gambler)</td>
-            <td>10</td>
-            <td>4</td>
-            <td>30</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Combat Armor</td>
-            <td>Hub (Jacob), Glow</td>
-            <td>20</td>
-            <td>5</td>
-            <td>40</td>
-            <td>20</td>
-          </tr>
-          <tr>
-            <td>Brotherhood Armor</td>
-            <td>Brotherhood</td>
-            <td>20</td>
-            <td>8</td>
-            <td>40</td>
-            <td>20</td>
-          </tr>
-          <tr>
-            <td>Tesla Armor</td>
-            <td>Cathedral</td>
-            <td>15</td>
-            <td>4</td>
-            <td>20</td>
-            <td>20</td>
-          </tr>
-          <tr>
-            <td>Powered Armor</td>
-            <td>Brotherhood</td>
-            <td>25</td>
-            <td>12</td>
-            <td>40</td>
-            <td>30</td>
-          </tr>
-          <tr>
-            <td>Hardened Power Armor</td>
-            <td>Boneyard (Miles)</td>
-            <td>25</td>
-            <td>13</td>
-            <td>50</td>
-            <td>30</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table>
+          <caption>
+            Armour:
+          </caption>
+          <colgroup>
+            <col>
+            <col>
+            <col class="tabular">
+            <col class="tabular">
+            <col class="tabular">
+            <col class="tabular">
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Location</th>
+              <th scope="col">AC</th>
+              <th scope="col">DT</th>
+              <th scope="col">DR</th>
+              <th scope="col">Rad. Resist.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Robes</td>
+              <td>Hub (hospital), Boneyard (library)</td>
+              <td>5</td>
+              <td>0</td>
+              <td>20</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Leather Jacket</td>
+              <td>Shady Sands (Ian), Vault 15</td>
+              <td>8</td>
+              <td>0</td>
+              <td>20</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Leather Armor</td>
+              <td>Raiders</td>
+              <td>15</td>
+              <td>2</td>
+              <td>25</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Metal Armor</td>
+              <td>Raiders (Garl), Junktown (gambler)</td>
+              <td>10</td>
+              <td>4</td>
+              <td>30</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Combat Armor</td>
+              <td>Hub (Jacob), Glow</td>
+              <td>20</td>
+              <td>5</td>
+              <td>40</td>
+              <td>20</td>
+            </tr>
+            <tr>
+              <td>Brotherhood Armor</td>
+              <td>Brotherhood</td>
+              <td>20</td>
+              <td>8</td>
+              <td>40</td>
+              <td>20</td>
+            </tr>
+            <tr>
+              <td>Tesla Armor</td>
+              <td>Cathedral</td>
+              <td>15</td>
+              <td>4</td>
+              <td>20</td>
+              <td>20</td>
+            </tr>
+            <tr>
+              <td>Powered Armor</td>
+              <td>Brotherhood</td>
+              <td>25</td>
+              <td>12</td>
+              <td>40</td>
+              <td>30</td>
+            </tr>
+            <tr>
+              <td>Hardened Power Armor</td>
+              <td>Boneyard (Miles)</td>
+              <td>25</td>
+              <td>13</td>
+              <td>50</td>
+              <td>30</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <div role="note" class="green_star">
         Damage Threshold/Damage Resistance values are given for normal damage,
@@ -5646,411 +5661,413 @@
         The two types of power armour raise your ST by 3 to a maximum of 10.
       </div>
 
-      <table>
-        <caption>
-          Weapons:
-        </caption>
-        <colgroup>
-          <col>
-          <col>
-          <col class="tabular">
-          <col class="tabular">
-          <col class="tabular">
-          <col class="tabular">
-          <col class="tabular">
-        </colgroup>
-        <thead>
-          <tr>
-            <th scope="col">Name</th>
-            <th scope="col">Location</th>
-            <th scope="col">Damage</th>
-            <th scope="col">Ammo</th>
-            <th scope="col">Clip</th>
-            <th scope="col">AP</th>
-            <th scope="col">Skill</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Rock</td>
-            <td>Shady Sands</td>
-            <td>1-4</td>
-            <td></td>
-            <td></td>
-            <td>4/3</td>
-            <td>Thr/Un</td>
-          </tr>
-          <tr>
-            <td>Flare</td>
-            <td>Vault 13</td>
-            <td>1-1</td>
-            <td></td>
-            <td></td>
-            <td>1</td>
-            <td>Thr</td>
-          </tr>
-          <tr>
-            <td>Throwing Knife</td>
-            <td>(Vault 13), Raiders</td>
-            <td>3-6</td>
-            <td></td>
-            <td></td>
-            <td>5/4</td>
-            <td>Thr/Me W</td>
-          </tr>
-          <tr>
-            <td>Spear</td>
-            <td>Shady Sands (Aradesh), Raiders</td>
-            <td>3-10</td>
-            <td></td>
-            <td></td>
-            <td>4/6</td>
-            <td>Me W/Thr</td>
-          </tr>
-          <tr>
-            <td>Brass Knuckles</td>
-            <td>(Vault 13), Hub (Beth)</td>
-            <td>2-5</td>
-            <td></td>
-            <td></td>
-            <td>3</td>
-            <td>Un</td>
-          </tr>
-          <tr>
-            <td>Spiked Knuckles</td>
-            <td>Hub</td>
-            <td>4-10</td>
-            <td></td>
-            <td></td>
-            <td>3</td>
-            <td>Un</td>
-          </tr>
-          <tr>
-            <td>Power Fist</td>
-            <td>Brotherhood (Mathia), Boneyard</td>
-            <td>12-24</td>
-            <td>SEC</td>
-            <td>25</td>
-            <td>3</td>
-            <td>Un</td>
-          </tr>
-          <tr>
-            <td>Knife</td>
-            <td>Vault 13</td>
-            <td>1-6</td>
-            <td></td>
-            <td></td>
-            <td>3</td>
-            <td>Me W</td>
-          </tr>
-          <tr>
-            <td>Combat Knife</td>
-            <td>Hub</td>
-            <td>3-10</td>
-            <td></td>
-            <td></td>
-            <td>3</td>
-            <td>Me W</td>
-          </tr>
-          <tr>
-            <td>Ripper</td>
-            <td>Brotherhood, Boneyard</td>
-            <td>15-32</td>
-            <td>SEC</td>
-            <td>30</td>
-            <td>4</td>
-            <td>Me W</td>
-          </tr>
-          <tr>
-            <td>Club</td>
-            <td>Junkt. (boxing guard), Hub (Beth)</td>
-            <td>1-6</td>
-            <td></td>
-            <td></td>
-            <td>3</td>
-            <td>Me W</td>
-          </tr>
-          <tr>
-            <td>Crowbar</td>
-            <td>Vault 13 (thief), Vault 15</td>
-            <td>3-10</td>
-            <td></td>
-            <td></td>
-            <td>4</td>
-            <td>Me W</td>
-          </tr>
-          <tr>
-            <td>Sledgehammer</td>
-            <td>Shady Sands</td>
-            <td>4-9</td>
-            <td></td>
-            <td></td>
-            <td>4</td>
-            <td>Me W</td>
-          </tr>
-          <tr>
-            <td>Super Sledge</td>
-            <td>Hub (Jacob), Brotherhood</td>
-            <td>18-36</td>
-            <td></td>
-            <td></td>
-            <td>3</td>
-            <td>Me W</td>
-          </tr>
-          <tr>
-            <td>Cattle Prod</td>
-            <td>Necrop. (sewers), Boneyard (Zack)</td>
-            <td>12-20</td>
-            <td>SEC</td>
-            <td>20</td>
-            <td>4</td>
-            <td>Me W</td>
-          </tr>
-          <tr>
-            <td>Molotov Cocktail</td>
-            <td>Raiders</td>
-            <td>8-20</td>
-            <td></td>
-            <td></td>
-            <td>5</td>
-            <td>Thr</td>
-          </tr>
-          <tr>
-            <td>Grenade (Frag)</td>
-            <td>Vault 15, Junktown</td>
-            <td>20-35</td>
-            <td></td>
-            <td></td>
-            <td>4</td>
-            <td>Thr</td>
-          </tr>
-          <tr>
-            <td>Grenade (Plasma)</td>
-            <td>Hub (Lorenzo's), Glow</td>
-            <td>40-90</td>
-            <td></td>
-            <td></td>
-            <td>4</td>
-            <td>Thr</td>
-          </tr>
-          <tr>
-            <td>Grenade (Pulse)</td>
-            <td>Hub (Jacob), Glow</td>
-            <td>100-150</td>
-            <td></td>
-            <td></td>
-            <td>4</td>
-            <td>Thr</td>
-          </tr>
-          <tr>
-            <td>Red Ryder BB Gun</td>
-            <td>Shady Sands (child), Junktown</td>
-            <td>1-3</td>
-            <td>BB's</td>
-            <td>100</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>Red Ryder LE BB Gun</td>
-            <td>Car mart encounter</td>
-            <td>25-25</td>
-            <td>BB's</td>
-            <td>100</td>
-            <td>4</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>10mm Pistol</td>
-            <td>Vault 13</td>
-            <td>5-12</td>
-            <td>10mm</td>
-            <td>12</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>10mm SMG</td>
-            <td>Vault 15</td>
-            <td>5-12</td>
-            <td>10mm</td>
-            <td>30/10</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>Desert Eagle .44</td>
-            <td>Raiders</td>
-            <td>10-16</td>
-            <td>.44</td>
-            <td>8</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>14mm Pistol</td>
-            <td>Junktown (Neal), Hub</td>
-            <td>12-22</td>
-            <td>14mm</td>
-            <td>6</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>9mm Mauser</td>
-            <td>Junktown (Gizmo)</td>
-            <td>5-10</td>
-            <td>9mm</td>
-            <td>7</td>
-            <td>4</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>Hunting Rifle</td>
-            <td>Shady Sands (Seth), Vault 15</td>
-            <td>8-20</td>
-            <td>.223</td>
-            <td>10</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>.223 Pistol</td>
-            <td>Hub (Irwin)</td>
-            <td>20-30</td>
-            <td>.223</td>
-            <td>5</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>Sniper Rifle</td>
-            <td>Hub (Jacob)</td>
-            <td>14-34</td>
-            <td>.223</td>
-            <td>6</td>
-            <td>6</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>Shotgun</td>
-            <td>Vault 13, Raiders</td>
-            <td>12-22</td>
-            <td>12 ga.</td>
-            <td>2</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>Combat Shotgun</td>
-            <td>Hub</td>
-            <td>15-25</td>
-            <td>12 ga.</td>
-            <td>12/3</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>Assault Rifle</td>
-            <td>Hub</td>
-            <td>8-16</td>
-            <td>5mm</td>
-            <td>24/8</td>
-            <td>6</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>Flamer</td>
-            <td>Hub (Jacob)</td>
-            <td>45-90</td>
-            <td>Fuel</td>
-            <td>5</td>
-            <td>6</td>
-            <td>Big G</td>
-          </tr>
-          <tr>
-            <td>Minigun</td>
-            <td>Glow, Brotherhood</td>
-            <td>7-11</td>
-            <td>5mm</td>
-            <td>120/40</td>
-            <td>6</td>
-            <td>Big G</td>
-          </tr>
-          <tr>
-            <td>Rocket Launcher</td>
-            <td>Hub (Jacob), Glow</td>
-            <td>35-100</td>
-            <td>Rocket</td>
-            <td>1</td>
-            <td>6</td>
-            <td>Big G</td>
-          </tr>
-          <tr>
-            <td>Laser Pistol</td>
-            <td>Glow, Brotherhood</td>
-            <td>10-22</td>
-            <td>SEC</td>
-            <td>12</td>
-            <td>5</td>
-            <td>En W</td>
-          </tr>
-          <tr>
-            <td>Plasma Pistol</td>
-            <td>Necropolis (sewers), Glow</td>
-            <td>15-35</td>
-            <td>SEC</td>
-            <td>16</td>
-            <td>5</td>
-            <td>En W</td>
-          </tr>
-          <tr>
-            <td>Alien Blaster</td>
-            <td>Spacecraft encounter</td>
-            <td>30-90</td>
-            <td>SEC</td>
-            <td>30</td>
-            <td>4</td>
-            <td>En W</td>
-          </tr>
-          <tr>
-            <td>Laser Rifle</td>
-            <td>Necropolis (Harry)</td>
-            <td>25-50</td>
-            <td>MFC</td>
-            <td>12</td>
-            <td>5</td>
-            <td>En W</td>
-          </tr>
-          <tr>
-            <td>Gatling Laser</td>
-            <td>Brotherhood</td>
-            <td>20-40</td>
-            <td>MFC</td>
-            <td>30/10</td>
-            <td>6</td>
-            <td>En W</td>
-          </tr>
-          <tr>
-            <td>Plasma Rifle</td>
-            <td>Glow, Boneyard</td>
-            <td>30-65</td>
-            <td>MFC</td>
-            <td>10</td>
-            <td>5</td>
-            <td>En W</td>
-          </tr>
-          <tr>
-            <td>Turbo Plasma Rifle</td>
-            <td>Boneyard (Smitty)</td>
-            <td>35-70</td>
-            <td>MFC</td>
-            <td>10</td>
-            <td>4</td>
-            <td>En W</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table>
+          <caption>
+            Weapons:
+          </caption>
+          <colgroup>
+            <col>
+            <col>
+            <col class="tabular">
+            <col class="tabular">
+            <col class="tabular">
+            <col class="tabular">
+            <col class="tabular">
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Location</th>
+              <th scope="col">Damage</th>
+              <th scope="col">Ammo</th>
+              <th scope="col">Clip</th>
+              <th scope="col">AP</th>
+              <th scope="col">Skill</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Rock</td>
+              <td>Shady Sands</td>
+              <td>1-4</td>
+              <td></td>
+              <td></td>
+              <td>4/3</td>
+              <td>Thr/Un</td>
+            </tr>
+            <tr>
+              <td>Flare</td>
+              <td>Vault 13</td>
+              <td>1-1</td>
+              <td></td>
+              <td></td>
+              <td>1</td>
+              <td>Thr</td>
+            </tr>
+            <tr>
+              <td>Throwing Knife</td>
+              <td>(Vault 13), Raiders</td>
+              <td>3-6</td>
+              <td></td>
+              <td></td>
+              <td>5/4</td>
+              <td>Thr/Me W</td>
+            </tr>
+            <tr>
+              <td>Spear</td>
+              <td>Shady Sands (Aradesh), Raiders</td>
+              <td>3-10</td>
+              <td></td>
+              <td></td>
+              <td>4/6</td>
+              <td>Me W/Thr</td>
+            </tr>
+            <tr>
+              <td>Brass Knuckles</td>
+              <td>(Vault 13), Hub (Beth)</td>
+              <td>2-5</td>
+              <td></td>
+              <td></td>
+              <td>3</td>
+              <td>Un</td>
+            </tr>
+            <tr>
+              <td>Spiked Knuckles</td>
+              <td>Hub</td>
+              <td>4-10</td>
+              <td></td>
+              <td></td>
+              <td>3</td>
+              <td>Un</td>
+            </tr>
+            <tr>
+              <td>Power Fist</td>
+              <td>Brotherhood (Mathia), Boneyard</td>
+              <td>12-24</td>
+              <td>SEC</td>
+              <td>25</td>
+              <td>3</td>
+              <td>Un</td>
+            </tr>
+            <tr>
+              <td>Knife</td>
+              <td>Vault 13</td>
+              <td>1-6</td>
+              <td></td>
+              <td></td>
+              <td>3</td>
+              <td>Me W</td>
+            </tr>
+            <tr>
+              <td>Combat Knife</td>
+              <td>Hub</td>
+              <td>3-10</td>
+              <td></td>
+              <td></td>
+              <td>3</td>
+              <td>Me W</td>
+            </tr>
+            <tr>
+              <td>Ripper</td>
+              <td>Brotherhood, Boneyard</td>
+              <td>15-32</td>
+              <td>SEC</td>
+              <td>30</td>
+              <td>4</td>
+              <td>Me W</td>
+            </tr>
+            <tr>
+              <td>Club</td>
+              <td>Junkt. (boxing guard), Hub (Beth)</td>
+              <td>1-6</td>
+              <td></td>
+              <td></td>
+              <td>3</td>
+              <td>Me W</td>
+            </tr>
+            <tr>
+              <td>Crowbar</td>
+              <td>Vault 13 (thief), Vault 15</td>
+              <td>3-10</td>
+              <td></td>
+              <td></td>
+              <td>4</td>
+              <td>Me W</td>
+            </tr>
+            <tr>
+              <td>Sledgehammer</td>
+              <td>Shady Sands</td>
+              <td>4-9</td>
+              <td></td>
+              <td></td>
+              <td>4</td>
+              <td>Me W</td>
+            </tr>
+            <tr>
+              <td>Super Sledge</td>
+              <td>Hub (Jacob), Brotherhood</td>
+              <td>18-36</td>
+              <td></td>
+              <td></td>
+              <td>3</td>
+              <td>Me W</td>
+            </tr>
+            <tr>
+              <td>Cattle Prod</td>
+              <td>Necrop. (sewers), Boneyard (Zack)</td>
+              <td>12-20</td>
+              <td>SEC</td>
+              <td>20</td>
+              <td>4</td>
+              <td>Me W</td>
+            </tr>
+            <tr>
+              <td>Molotov Cocktail</td>
+              <td>Raiders</td>
+              <td>8-20</td>
+              <td></td>
+              <td></td>
+              <td>5</td>
+              <td>Thr</td>
+            </tr>
+            <tr>
+              <td>Grenade (Frag)</td>
+              <td>Vault 15, Junktown</td>
+              <td>20-35</td>
+              <td></td>
+              <td></td>
+              <td>4</td>
+              <td>Thr</td>
+            </tr>
+            <tr>
+              <td>Grenade (Plasma)</td>
+              <td>Hub (Lorenzo's), Glow</td>
+              <td>40-90</td>
+              <td></td>
+              <td></td>
+              <td>4</td>
+              <td>Thr</td>
+            </tr>
+            <tr>
+              <td>Grenade (Pulse)</td>
+              <td>Hub (Jacob), Glow</td>
+              <td>100-150</td>
+              <td></td>
+              <td></td>
+              <td>4</td>
+              <td>Thr</td>
+            </tr>
+            <tr>
+              <td>Red Ryder BB Gun</td>
+              <td>Shady Sands (child), Junktown</td>
+              <td>1-3</td>
+              <td>BB's</td>
+              <td>100</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>Red Ryder LE BB Gun</td>
+              <td>Car mart encounter</td>
+              <td>25-25</td>
+              <td>BB's</td>
+              <td>100</td>
+              <td>4</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>10mm Pistol</td>
+              <td>Vault 13</td>
+              <td>5-12</td>
+              <td>10mm</td>
+              <td>12</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>10mm SMG</td>
+              <td>Vault 15</td>
+              <td>5-12</td>
+              <td>10mm</td>
+              <td>30/10</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>Desert Eagle .44</td>
+              <td>Raiders</td>
+              <td>10-16</td>
+              <td>.44</td>
+              <td>8</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>14mm Pistol</td>
+              <td>Junktown (Neal), Hub</td>
+              <td>12-22</td>
+              <td>14mm</td>
+              <td>6</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>9mm Mauser</td>
+              <td>Junktown (Gizmo)</td>
+              <td>5-10</td>
+              <td>9mm</td>
+              <td>7</td>
+              <td>4</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>Hunting Rifle</td>
+              <td>Shady Sands (Seth), Vault 15</td>
+              <td>8-20</td>
+              <td>.223</td>
+              <td>10</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>.223 Pistol</td>
+              <td>Hub (Irwin)</td>
+              <td>20-30</td>
+              <td>.223</td>
+              <td>5</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>Sniper Rifle</td>
+              <td>Hub (Jacob)</td>
+              <td>14-34</td>
+              <td>.223</td>
+              <td>6</td>
+              <td>6</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>Shotgun</td>
+              <td>Vault 13, Raiders</td>
+              <td>12-22</td>
+              <td>12 ga.</td>
+              <td>2</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>Combat Shotgun</td>
+              <td>Hub</td>
+              <td>15-25</td>
+              <td>12 ga.</td>
+              <td>12/3</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>Assault Rifle</td>
+              <td>Hub</td>
+              <td>8-16</td>
+              <td>5mm</td>
+              <td>24/8</td>
+              <td>6</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>Flamer</td>
+              <td>Hub (Jacob)</td>
+              <td>45-90</td>
+              <td>Fuel</td>
+              <td>5</td>
+              <td>6</td>
+              <td>Big G</td>
+            </tr>
+            <tr>
+              <td>Minigun</td>
+              <td>Glow, Brotherhood</td>
+              <td>7-11</td>
+              <td>5mm</td>
+              <td>120/40</td>
+              <td>6</td>
+              <td>Big G</td>
+            </tr>
+            <tr>
+              <td>Rocket Launcher</td>
+              <td>Hub (Jacob), Glow</td>
+              <td>35-100</td>
+              <td>Rocket</td>
+              <td>1</td>
+              <td>6</td>
+              <td>Big G</td>
+            </tr>
+            <tr>
+              <td>Laser Pistol</td>
+              <td>Glow, Brotherhood</td>
+              <td>10-22</td>
+              <td>SEC</td>
+              <td>12</td>
+              <td>5</td>
+              <td>En W</td>
+            </tr>
+            <tr>
+              <td>Plasma Pistol</td>
+              <td>Necropolis (sewers), Glow</td>
+              <td>15-35</td>
+              <td>SEC</td>
+              <td>16</td>
+              <td>5</td>
+              <td>En W</td>
+            </tr>
+            <tr>
+              <td>Alien Blaster</td>
+              <td>Spacecraft encounter</td>
+              <td>30-90</td>
+              <td>SEC</td>
+              <td>30</td>
+              <td>4</td>
+              <td>En W</td>
+            </tr>
+            <tr>
+              <td>Laser Rifle</td>
+              <td>Necropolis (Harry)</td>
+              <td>25-50</td>
+              <td>MFC</td>
+              <td>12</td>
+              <td>5</td>
+              <td>En W</td>
+            </tr>
+            <tr>
+              <td>Gatling Laser</td>
+              <td>Brotherhood</td>
+              <td>20-40</td>
+              <td>MFC</td>
+              <td>30/10</td>
+              <td>6</td>
+              <td>En W</td>
+            </tr>
+            <tr>
+              <td>Plasma Rifle</td>
+              <td>Glow, Boneyard</td>
+              <td>30-65</td>
+              <td>MFC</td>
+              <td>10</td>
+              <td>5</td>
+              <td>En W</td>
+            </tr>
+            <tr>
+              <td>Turbo Plasma Rifle</td>
+              <td>Boneyard (Smitty)</td>
+              <td>35-70</td>
+              <td>MFC</td>
+              <td>10</td>
+              <td>4</td>
+              <td>En W</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <div role="note" class="green_star">
         Damage for ranged weapons is per successfully delivered bullet. Damage
@@ -6087,141 +6104,143 @@
         A lit Flare has the exact same damage properties as an unlit Flare.
       </div>
 
-      <table>
-        <caption>
-          Ammo:
-        </caption>
-        <colgroup>
-          <col>
-          <col class="tabular">
-          <col class="tabular">
-          <col class="tabular">
-          <col>
-        </colgroup>
-        <thead>
-          <tr>
-            <th scope="col">Name</th>
-            <th scope="col">Dmg mod</th>
-            <th scope="col">AC mod</th>
-            <th scope="col">DR mod</th>
-            <th scope="col">Best weapon</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>BB's</td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td>Red Ryder LE BB Gun</td>
-          </tr>
-          <tr>
-            <td>10mm AP</td>
-            <td>1/2</td>
-            <td></td>
-            <td>-25</td>
-            <td>-</td>
-          </tr>
-          <tr>
-            <td>10mm JHP</td>
-            <td>2/1</td>
-            <td></td>
-            <td>25</td>
-            <td>10mm SMG</td>
-          </tr>
-          <tr>
-            <td>.44 magnum FMJ</td>
-            <td></td>
-            <td></td>
-            <td>-20</td>
-            <td>Desert Eagle .44</td>
-          </tr>
-          <tr>
-            <td>.44 Magnum JHP</td>
-            <td>2/1</td>
-            <td></td>
-            <td>50</td>
-            <td>-</td>
-          </tr>
-          <tr>
-            <td>12 ga. Shotgun Shells</td>
-            <td></td>
-            <td>-10</td>
-            <td></td>
-            <td>Combat Shotgun</td>
-          </tr>
-          <tr>
-            <td>14mm AP</td>
-            <td>1/2</td>
-            <td></td>
-            <td>-50</td>
-            <td>14mm Pistol</td>
-          </tr>
-          <tr>
-            <td>.223 FMJ</td>
-            <td></td>
-            <td>-20</td>
-            <td>-20</td>
-            <td>.223 Pistol, Sniper Rifle</td>
-          </tr>
-          <tr>
-            <td>9mm ball</td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td>9mm Mauser</td>
-          </tr>
-          <tr>
-            <td>5mm AP</td>
-            <td>1/2</td>
-            <td></td>
-            <td>35</td>
-            <td>-</td>
-          </tr>
-          <tr>
-            <td>5mm JHP</td>
-            <td>2/1</td>
-            <td></td>
-            <td>-35</td>
-            <td>Minigun</td>
-          </tr>
-          <tr>
-            <td>Small Energy Cell</td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td>Power Fist, Alien Blaster</td>
-          </tr>
-          <tr>
-            <td>Micro Fusion Cell</td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td>Turbo Plasma Rifle</td>
-          </tr>
-          <tr>
-            <td>Flamethrower Fuel</td>
-            <td></td>
-            <td>-20</td>
-            <td>25</td>
-            <td>Flamer</td>
-          </tr>
-          <tr>
-            <td>Rocket AP</td>
-            <td></td>
-            <td>-15</td>
-            <td>-50</td>
-            <td>Rocket Launcher</td>
-          </tr>
-          <tr>
-            <td>Explosive Rocket</td>
-            <td></td>
-            <td></td>
-            <td>-25</td>
-            <td>Rocket Launcher</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table>
+          <caption>
+            Ammo:
+          </caption>
+          <colgroup>
+            <col>
+            <col class="tabular">
+            <col class="tabular">
+            <col class="tabular">
+            <col>
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Dmg mod</th>
+              <th scope="col">AC mod</th>
+              <th scope="col">DR mod</th>
+              <th scope="col">Best weapon</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>BB's</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>Red Ryder LE BB Gun</td>
+            </tr>
+            <tr>
+              <td>10mm AP</td>
+              <td>1/2</td>
+              <td></td>
+              <td>-25</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td>10mm JHP</td>
+              <td>2/1</td>
+              <td></td>
+              <td>25</td>
+              <td>10mm SMG</td>
+            </tr>
+            <tr>
+              <td>.44 magnum FMJ</td>
+              <td></td>
+              <td></td>
+              <td>-20</td>
+              <td>Desert Eagle .44</td>
+            </tr>
+            <tr>
+              <td>.44 Magnum JHP</td>
+              <td>2/1</td>
+              <td></td>
+              <td>50</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td>12 ga. Shotgun Shells</td>
+              <td></td>
+              <td>-10</td>
+              <td></td>
+              <td>Combat Shotgun</td>
+            </tr>
+            <tr>
+              <td>14mm AP</td>
+              <td>1/2</td>
+              <td></td>
+              <td>-50</td>
+              <td>14mm Pistol</td>
+            </tr>
+            <tr>
+              <td>.223 FMJ</td>
+              <td></td>
+              <td>-20</td>
+              <td>-20</td>
+              <td>.223 Pistol, Sniper Rifle</td>
+            </tr>
+            <tr>
+              <td>9mm ball</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>9mm Mauser</td>
+            </tr>
+            <tr>
+              <td>5mm AP</td>
+              <td>1/2</td>
+              <td></td>
+              <td>35</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td>5mm JHP</td>
+              <td>2/1</td>
+              <td></td>
+              <td>-35</td>
+              <td>Minigun</td>
+            </tr>
+            <tr>
+              <td>Small Energy Cell</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>Power Fist, Alien Blaster</td>
+            </tr>
+            <tr>
+              <td>Micro Fusion Cell</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>Turbo Plasma Rifle</td>
+            </tr>
+            <tr>
+              <td>Flamethrower Fuel</td>
+              <td></td>
+              <td>-20</td>
+              <td>25</td>
+              <td>Flamer</td>
+            </tr>
+            <tr>
+              <td>Rocket AP</td>
+              <td></td>
+              <td>-15</td>
+              <td>-50</td>
+              <td>Rocket Launcher</td>
+            </tr>
+            <tr>
+              <td>Explosive Rocket</td>
+              <td></td>
+              <td></td>
+              <td>-25</td>
+              <td>Rocket Launcher</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <div role="note" class="green_star">
         A dash means "don't use this (unless you really, really have to)".
@@ -6239,123 +6258,125 @@
         applied somewhere down the line.
       </div>
 
-      <table>
-        <caption>
-          Items which can be consumed for an effect (may also have quest use):
-        </caption>
-        <colgroup>
-          <col>
-          <col>
-          <col>
-          <col>
-        </colgroup>
-        <thead>
-          <tr>
-            <th scope="col">Name</th>
-            <th scope="col">Location</th>
-            <th scope="col">Duration</th>
-            <th scope="col">Comment</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Psycho</td>
-            <td>Hub</td>
-            <td>4+4 hrs</td>
-            <td>AG +3, IN -3, DR +50</td>
-          </tr>
-          <tr>
-            <td>Buffout</td>
-            <td>(Vault 13), Raiders</td>
-            <td>6 hrs</td>
-            <td>ST +2, AG +2, EN +3</td>
-          </tr>
-          <tr>
-            <td>Mentats</td>
-            <td>Vault 13, Raiders</td>
-            <td>24 hrs</td>
-            <td>IN +2, PE +2, CH +1</td>
-          </tr>
-          <tr>
-            <td>Antidote</td>
-            <td>Shady Sands (Razlo)</td>
-            <td></td>
-            <td>Poison Level -75</td>
-          </tr>
-          <tr>
-            <td>RadAway</td>
-            <td>Hub</td>
-            <td></td>
-            <td>Radiation Level -150</td>
-          </tr>
-          <tr>
-            <td>Rad-X</td>
-            <td>Hub</td>
-            <td>24+24 hrs</td>
-            <td>Radiation Resistance +50</td>
-          </tr>
-          <tr>
-            <td>Fruit</td>
-            <td>Shady Sands, Raiders</td>
-            <td></td>
-            <td>Current HP +(1-4), Radiation Level +2</td>
-          </tr>
-          <tr>
-            <td>Stimpak</td>
-            <td>Vault 13</td>
-            <td></td>
-            <td>Current HP +(10-20)</td>
-          </tr>
-          <tr>
-            <td>Super Stimpak</td>
-            <td>Hub</td>
-            <td></td>
-            <td>Current HP +75, then -6, then -3</td>
-          </tr>
-          <tr>
-            <td>Guns and Bullets</td>
-            <td>Junktown (Gizmo's)</td>
-            <td></td>
-            <td>Raises Small Guns</td>
-          </tr>
-          <tr>
-            <td>Scout Handbook</td>
-            <td>Shady Sands</td>
-            <td></td>
-            <td>Raises Outdoorsman</td>
-          </tr>
-          <tr>
-            <td>Big Book of Science</td>
-            <td>Hub</td>
-            <td></td>
-            <td>Raises Science</td>
-          </tr>
-          <tr>
-            <td>First Aid Book</td>
-            <td>Shady Sands, Vault 15</td>
-            <td></td>
-            <td>Raises First Aid</td>
-          </tr>
-          <tr>
-            <td>Deans Electronics</td>
-            <td>Hub</td>
-            <td></td>
-            <td>Raises Repair</td>
-          </tr>
-          <tr>
-            <td>Beer</td>
-            <td>Raiders</td>
-            <td>1 min</td>
-            <td>PE -1, slays manti</td>
-          </tr>
-          <tr>
-            <td>Booze</td>
-            <td>Raiders</td>
-            <td>2 mins</td>
-            <td>PE -1</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table>
+          <caption>
+            Items which can be consumed for an effect (may also have quest use):
+          </caption>
+          <colgroup>
+            <col>
+            <col>
+            <col>
+            <col>
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Location</th>
+              <th scope="col">Duration</th>
+              <th scope="col">Comment</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Psycho</td>
+              <td>Hub</td>
+              <td>4+4 hrs</td>
+              <td>AG +3, IN -3, DR +50</td>
+            </tr>
+            <tr>
+              <td>Buffout</td>
+              <td>(Vault 13), Raiders</td>
+              <td>6 hrs</td>
+              <td>ST +2, AG +2, EN +3</td>
+            </tr>
+            <tr>
+              <td>Mentats</td>
+              <td>Vault 13, Raiders</td>
+              <td>24 hrs</td>
+              <td>IN +2, PE +2, CH +1</td>
+            </tr>
+            <tr>
+              <td>Antidote</td>
+              <td>Shady Sands (Razlo)</td>
+              <td></td>
+              <td>Poison Level -75</td>
+            </tr>
+            <tr>
+              <td>RadAway</td>
+              <td>Hub</td>
+              <td></td>
+              <td>Radiation Level -150</td>
+            </tr>
+            <tr>
+              <td>Rad-X</td>
+              <td>Hub</td>
+              <td>24+24 hrs</td>
+              <td>Radiation Resistance +50</td>
+            </tr>
+            <tr>
+              <td>Fruit</td>
+              <td>Shady Sands, Raiders</td>
+              <td></td>
+              <td>Current HP +(1-4), Radiation Level +2</td>
+            </tr>
+            <tr>
+              <td>Stimpak</td>
+              <td>Vault 13</td>
+              <td></td>
+              <td>Current HP +(10-20)</td>
+            </tr>
+            <tr>
+              <td>Super Stimpak</td>
+              <td>Hub</td>
+              <td></td>
+              <td>Current HP +75, then -6, then -3</td>
+            </tr>
+            <tr>
+              <td>Guns and Bullets</td>
+              <td>Junktown (Gizmo's)</td>
+              <td></td>
+              <td>Raises Small Guns</td>
+            </tr>
+            <tr>
+              <td>Scout Handbook</td>
+              <td>Shady Sands</td>
+              <td></td>
+              <td>Raises Outdoorsman</td>
+            </tr>
+            <tr>
+              <td>Big Book of Science</td>
+              <td>Hub</td>
+              <td></td>
+              <td>Raises Science</td>
+            </tr>
+            <tr>
+              <td>First Aid Book</td>
+              <td>Shady Sands, Vault 15</td>
+              <td></td>
+              <td>Raises First Aid</td>
+            </tr>
+            <tr>
+              <td>Deans Electronics</td>
+              <td>Hub</td>
+              <td></td>
+              <td>Raises Repair</td>
+            </tr>
+            <tr>
+              <td>Beer</td>
+              <td>Raiders</td>
+              <td>1 min</td>
+              <td>PE -1, slays manti</td>
+            </tr>
+            <tr>
+              <td>Booze</td>
+              <td>Raiders</td>
+              <td>2 mins</td>
+              <td>PE -1</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <div role="note" class="green_star">
         Effects are permanent unless duration is specified. The effect of Psycho
@@ -6404,105 +6425,107 @@
         significant difference when I've tried this, though.
       </div>
 
-      <table>
-        <caption>
-          Items which have general use (may also have quest use):
-        </caption>
-        <colgroup>
-          <col>
-          <col>
-          <col>
-        </colgroup>
-        <thead>
-          <tr>
-            <th scope="col">Name</th>
-            <th scope="col">Location</th>
-            <th scope="col">Comment</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Bag</td>
-            <td>Junktown (Killian's, Gizmo's)</td>
-            <td>Round</td>
-          </tr>
-          <tr>
-            <td>Bag</td>
-            <td>Cathedral</td>
-            <td>Rectangular</td>
-          </tr>
-          <tr>
-            <td>Back Pack</td>
-            <td>Junktown (Killian's)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Geiger Counter</td>
-            <td>Junktown (Killian's)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Bottle Caps</td>
-            <td>Shady Sands</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Nuka-Cola</td>
-            <td>Shady Sands, Junktown</td>
-            <td>Mantis repellent!</td>
-          </tr>
-          <tr>
-            <td>Scorpion Tail</td>
-            <td>Shady Sands (scorp caves)</td>
-            <td>Razlo uses</td>
-          </tr>
-          <tr>
-            <td>Dynamite</td>
-            <td>Vault 15, Raiders</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Plastic Explosives</td>
-            <td>Boneyard (Tine, Regulator)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>First Aid Kit</td>
-            <td>Vault 13</td>
-            <td>First Aid +20%</td>
-          </tr>
-          <tr>
-            <td>Doctor's Bag</td>
-            <td>Shady Sands</td>
-            <td>Doctor +20%</td>
-          </tr>
-          <tr>
-            <td>Lock Picks</td>
-            <td>(Vault 13), Raiders</td>
-            <td>Lockpick +20%</td>
-          </tr>
-          <tr>
-            <td>Electronic Lock Pick</td>
-            <td>Hub (Jasmine), MB, Cathedral</td>
-            <td>Lockpick +20%</td>
-          </tr>
-          <tr>
-            <td>Motion Sensor</td>
-            <td>Hub (Mitch)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Stealth Boy</td>
-            <td>Glow, Brotherhood</td>
-            <td>Sneak +20%</td>
-          </tr>
-          <tr>
-            <td>Tool</td>
-            <td>(Vault 13), Junktown (Doc Morbid)</td>
-            <td>Repair +20%</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table>
+          <caption>
+            Items which have general use (may also have quest use):
+          </caption>
+          <colgroup>
+            <col>
+            <col>
+            <col>
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Location</th>
+              <th scope="col">Comment</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Bag</td>
+              <td>Junktown (Killian's, Gizmo's)</td>
+              <td>Round</td>
+            </tr>
+            <tr>
+              <td>Bag</td>
+              <td>Cathedral</td>
+              <td>Rectangular</td>
+            </tr>
+            <tr>
+              <td>Back Pack</td>
+              <td>Junktown (Killian's)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Geiger Counter</td>
+              <td>Junktown (Killian's)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Bottle Caps</td>
+              <td>Shady Sands</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Nuka-Cola</td>
+              <td>Shady Sands, Junktown</td>
+              <td>Mantis repellent!</td>
+            </tr>
+            <tr>
+              <td>Scorpion Tail</td>
+              <td>Shady Sands (scorp caves)</td>
+              <td>Razlo uses</td>
+            </tr>
+            <tr>
+              <td>Dynamite</td>
+              <td>Vault 15, Raiders</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Plastic Explosives</td>
+              <td>Boneyard (Tine, Regulator)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>First Aid Kit</td>
+              <td>Vault 13</td>
+              <td>First Aid +20%</td>
+            </tr>
+            <tr>
+              <td>Doctor's Bag</td>
+              <td>Shady Sands</td>
+              <td>Doctor +20%</td>
+            </tr>
+            <tr>
+              <td>Lock Picks</td>
+              <td>(Vault 13), Raiders</td>
+              <td>Lockpick +20%</td>
+            </tr>
+            <tr>
+              <td>Electronic Lock Pick</td>
+              <td>Hub (Jasmine), MB, Cathedral</td>
+              <td>Lockpick +20%</td>
+            </tr>
+            <tr>
+              <td>Motion Sensor</td>
+              <td>Hub (Mitch)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Stealth Boy</td>
+              <td>Glow, Brotherhood</td>
+              <td>Sneak +20%</td>
+            </tr>
+            <tr>
+              <td>Tool</td>
+              <td>(Vault 13), Junktown (Doc Morbid)</td>
+              <td>Repair +20%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <div role="note" class="yellow_star">
         Note that the bonuses gained from Lock Picks, Tools and so on may vary
@@ -6554,298 +6577,304 @@
         another Stealth Boy and turning it on and off.
       </div>
 
-      <table>
-        <caption>
-          Items which you barter for but do not normally have independent
-          existence:
-        </caption>
-        <colgroup>
-          <col>
-          <col>
-          <col>
-        </colgroup>
-        <thead>
-          <tr>
-            <th scope="col">Name</th>
-            <th scope="col">Location</th>
-            <th scope="col">Comment</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Heavy Healing</td>
-            <td>Shady Sands (Razlo)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Light Healing</td>
-            <td>Shady Sands (Razlo)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Medium Healing</td>
-            <td>Shady Sands (Razlo)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Tandi</td>
-            <td>Raiders (Garl)</td>
-            <td></td>
-          </tr>
-        </tbody>
+      <div class="table-scroll">
+        <table>
+          <caption>
+            Items which you barter for but do not normally have independent
+            existence:
+          </caption>
+          <colgroup>
+            <col>
+            <col>
+            <col>
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Location</th>
+              <th scope="col">Comment</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Heavy Healing</td>
+              <td>Shady Sands (Razlo)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Light Healing</td>
+              <td>Shady Sands (Razlo)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Medium Healing</td>
+              <td>Shady Sands (Razlo)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Tandi</td>
+              <td>Raiders (Garl)</td>
+              <td></td>
+            </tr>
+          </tbody>
 
-        <tbody></tbody>
-      </table>
+          <tbody></tbody>
+        </table>
+      </div>
 
-      <table>
-        <caption>
-          Items which have one-time or one-place use (unless otherwise noted):
-        </caption>
-        <colgroup>
-          <col>
-          <col>
-          <col>
-        </colgroup>
-        <thead>
-          <tr>
-            <th scope="col">Name</th>
-            <th scope="col">Location</th>
-            <th scope="col">Comment</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Blue Pass Key</td>
-            <td>Glow</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Brotherhood Tape</td>
-            <td>Glow</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Bug</td>
-            <td>Junktown (Killian)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Chemistry Journals</td>
-            <td>Hub (Stapleton)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>COC Badge</td>
-            <td>Cathedral</td>
-            <td>Red</td>
-          </tr>
-          <tr>
-            <td>COC Badge</td>
-            <td>Cathedral (Morpheus, Jeremiah)</td>
-            <td>Black</td>
-          </tr>
-          <tr>
-            <td>Iguana-on-a-stick</td>
-            <td>Junktown</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Iguana-on-a-stick</td>
-            <td>Junktown</td>
-            <td>Different picture</td>
-          </tr>
-          <tr>
-            <td>Junk</td>
-            <td>Hub (Jacob's), Necropolis (sewers)</td>
-            <td>2 quests</td>
-          </tr>
-          <tr>
-            <td>Key</td>
-            <td>Military Base</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Mutant Transmissions</td>
-            <td>Hub (cave)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Necklace</td>
-            <td>Hub (Hightower's)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Psychic Nullifier</td>
-            <td>Cathedral (psychics)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Radio</td>
-            <td>Junktown (Lars), Hub (Mitch, cave)</td>
-            <td>Two uses in MB</td>
-          </tr>
-          <tr>
-            <td>Red Pass Key</td>
-            <td>Glow</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Regulator Transmission</td>
-            <td>Boneyard (Razor)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Rope</td>
-            <td>Shady Sands</td>
-            <td>Vault 15 (two) and Glow</td>
-          </tr>
-          <tr>
-            <td>Security Card</td>
-            <td>Military Base (technicians)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Small Piece Of Machinery</td>
-            <td>Brotherhood</td>
-            <td>A.k.a. systolic motivator</td>
-          </tr>
-          <tr>
-            <td>Tape</td>
-            <td>Military Base (entrance)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Tape Recorder</td>
-            <td>Junktown (Killian)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Urn</td>
-            <td>Junktown (Neal's)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Vree's Experiment Disk</td>
-            <td>Brotherhood (Vree)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Water Chip</td>
-            <td>Necropolis (vault)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Water Flask</td>
-            <td>Vault 13</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Yellow Pass Key</td>
-            <td>Glow</td>
-            <td></td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table>
+          <caption>
+            Items which have one-time or one-place use (unless otherwise noted):
+          </caption>
+          <colgroup>
+            <col>
+            <col>
+            <col>
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Location</th>
+              <th scope="col">Comment</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Blue Pass Key</td>
+              <td>Glow</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Brotherhood Tape</td>
+              <td>Glow</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Bug</td>
+              <td>Junktown (Killian)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Chemistry Journals</td>
+              <td>Hub (Stapleton)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>COC Badge</td>
+              <td>Cathedral</td>
+              <td>Red</td>
+            </tr>
+            <tr>
+              <td>COC Badge</td>
+              <td>Cathedral (Morpheus, Jeremiah)</td>
+              <td>Black</td>
+            </tr>
+            <tr>
+              <td>Iguana-on-a-stick</td>
+              <td>Junktown</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Iguana-on-a-stick</td>
+              <td>Junktown</td>
+              <td>Different picture</td>
+            </tr>
+            <tr>
+              <td>Junk</td>
+              <td>Hub (Jacob's), Necropolis (sewers)</td>
+              <td>2 quests</td>
+            </tr>
+            <tr>
+              <td>Key</td>
+              <td>Military Base</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Mutant Transmissions</td>
+              <td>Hub (cave)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Necklace</td>
+              <td>Hub (Hightower's)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Psychic Nullifier</td>
+              <td>Cathedral (psychics)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Radio</td>
+              <td>Junktown (Lars), Hub (Mitch, cave)</td>
+              <td>Two uses in MB</td>
+            </tr>
+            <tr>
+              <td>Red Pass Key</td>
+              <td>Glow</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Regulator Transmission</td>
+              <td>Boneyard (Razor)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Rope</td>
+              <td>Shady Sands</td>
+              <td>Vault 15 (two) and Glow</td>
+            </tr>
+            <tr>
+              <td>Security Card</td>
+              <td>Military Base (technicians)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Small Piece Of Machinery</td>
+              <td>Brotherhood</td>
+              <td>A.k.a. systolic motivator</td>
+            </tr>
+            <tr>
+              <td>Tape</td>
+              <td>Military Base (entrance)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Tape Recorder</td>
+              <td>Junktown (Killian)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Urn</td>
+              <td>Junktown (Neal's)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Vree's Experiment Disk</td>
+              <td>Brotherhood (Vree)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Water Chip</td>
+              <td>Necropolis (vault)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Water Flask</td>
+              <td>Vault 13</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Yellow Pass Key</td>
+              <td>Glow</td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-      <table>
-        <caption>
-          Items which have no known (meaningful) use:
-        </caption>
-        <colgroup>
-          <col>
-          <col>
-          <col>
-        </colgroup>
-        <thead>
-          <tr>
-            <th scope="col">Name</th>
-            <th scope="col">Location</th>
-            <th scope="col">Comment</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Alpha Experiment Disk</td>
-            <td>Glow</td>
-            <td>Read only</td>
-          </tr>
-          <tr>
-            <td>Box Of Noodles</td>
-            <td>Junktown (Gizmo's)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Brotherhood History</td>
-            <td>Brotherhood (Sophia)</td>
-            <td>Read only</td>
-          </tr>
-          <tr>
-            <td>Delta Experiment Disk</td>
-            <td>Glow</td>
-            <td>Read only</td>
-          </tr>
-          <tr>
-            <td>Dog Tags</td>
-            <td>Junktown (Killian)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>FEV Disk</td>
-            <td>Glow</td>
-            <td>Read only</td>
-          </tr>
-          <tr>
-            <td>Flower</td>
-            <td>Hub (flower child), MB (Flip)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Fuzzy Painting</td>
-            <td>Spacecraft encounter, caravan encounter</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Key Ring</td>
-            <td>Junktown (Killian's)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Lighter</td>
-            <td>Junktown (Gizmo's)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Maxson's History</td>
-            <td>Brotherhood (Maxson)</td>
-            <td>Read only</td>
-          </tr>
-          <tr>
-            <td>Small Dusty Box Of Some Sort</td>
-            <td>Junktown</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Tape</td>
-            <td>Military Base (Lieutenant)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Technical Manual</td>
-            <td>Brotherhood</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Vault Records</td>
-            <td>Hub (Stapleton)</td>
-            <td>Read only</td>
-          </tr>
-          <tr>
-            <td>You Have No Idea</td>
-            <td>Junktown</td>
-            <td>A.k.a. Cat's Paw magazine</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table>
+          <caption>
+            Items which have no known (meaningful) use:
+          </caption>
+          <colgroup>
+            <col>
+            <col>
+            <col>
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Location</th>
+              <th scope="col">Comment</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Alpha Experiment Disk</td>
+              <td>Glow</td>
+              <td>Read only</td>
+            </tr>
+            <tr>
+              <td>Box Of Noodles</td>
+              <td>Junktown (Gizmo's)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Brotherhood History</td>
+              <td>Brotherhood (Sophia)</td>
+              <td>Read only</td>
+            </tr>
+            <tr>
+              <td>Delta Experiment Disk</td>
+              <td>Glow</td>
+              <td>Read only</td>
+            </tr>
+            <tr>
+              <td>Dog Tags</td>
+              <td>Junktown (Killian)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>FEV Disk</td>
+              <td>Glow</td>
+              <td>Read only</td>
+            </tr>
+            <tr>
+              <td>Flower</td>
+              <td>Hub (flower child), MB (Flip)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Fuzzy Painting</td>
+              <td>Spacecraft encounter, caravan encounter</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Key Ring</td>
+              <td>Junktown (Killian's)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Lighter</td>
+              <td>Junktown (Gizmo's)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Maxson's History</td>
+              <td>Brotherhood (Maxson)</td>
+              <td>Read only</td>
+            </tr>
+            <tr>
+              <td>Small Dusty Box Of Some Sort</td>
+              <td>Junktown</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Tape</td>
+              <td>Military Base (Lieutenant)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Technical Manual</td>
+              <td>Brotherhood</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Vault Records</td>
+              <td>Hub (Stapleton)</td>
+              <td>Read only</td>
+            </tr>
+            <tr>
+              <td>You Have No Idea</td>
+              <td>Junktown</td>
+              <td>A.k.a. Cat's Paw magazine</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <div role="note" class="green_star">
         You gain 100 xp for reading each holodisk. Whee.
@@ -6860,57 +6889,59 @@
         instead of a very small box.
       </div>
 
-      <table>
-        <caption>
-          List of addiction effects:
-        </caption>
-        <colgroup>
-          <col>
-          <col class="tabular">
-          <col>
-          <col>
-        </colgroup>
-        <thead>
-          <tr>
-            <th scope="col">Item</th>
-            <th scope="col">Risk</th>
-            <th scope="col">Effect</th>
-            <th scope="col">Duration</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Buffout</td>
-            <td>25% (21%)</td>
-            <td>ST -2, EN -2, AG -3</td>
-            <td>7 days</td>
-          </tr>
-          <tr>
-            <td>Mentats</td>
-            <td>15% (18%)</td>
-            <td>IN -3, AG -2</td>
-            <td>7 days</td>
-          </tr>
-          <tr>
-            <td>Nuka-Cola</td>
-            <td>10% (9%)</td>
-            <td>None?</td>
-            <td>7 days</td>
-          </tr>
-          <tr>
-            <td>Psycho</td>
-            <td>20% (19%)</td>
-            <td>IN -2</td>
-            <td>7 days</td>
-          </tr>
-          <tr>
-            <td>RadAway</td>
-            <td>10% (10%)</td>
-            <td>Radiation Resistance -20</td>
-            <td>7 days</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table>
+          <caption>
+            List of addiction effects:
+          </caption>
+          <colgroup>
+            <col>
+            <col class="tabular">
+            <col>
+            <col>
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col">Risk</th>
+              <th scope="col">Effect</th>
+              <th scope="col">Duration</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Buffout</td>
+              <td>25% (21%)</td>
+              <td>ST -2, EN -2, AG -3</td>
+              <td>7 days</td>
+            </tr>
+            <tr>
+              <td>Mentats</td>
+              <td>15% (18%)</td>
+              <td>IN -3, AG -2</td>
+              <td>7 days</td>
+            </tr>
+            <tr>
+              <td>Nuka-Cola</td>
+              <td>10% (9%)</td>
+              <td>None?</td>
+              <td>7 days</td>
+            </tr>
+            <tr>
+              <td>Psycho</td>
+              <td>20% (19%)</td>
+              <td>IN -2</td>
+              <td>7 days</td>
+            </tr>
+            <tr>
+              <td>RadAway</td>
+              <td>10% (10%)</td>
+              <td>Radiation Resistance -20</td>
+              <td>7 days</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <div role="note" class="red_star">
         The values within parentheses are the ones I arrived at statistically

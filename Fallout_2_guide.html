@@ -19,8 +19,19 @@
 
 <body>
   <main class="container">
-    <a class="btn-to-top" href="#contents">To Index</a>
-    <button type="button" id="themeButton" class="btn">Use dark theme</button>
+    <div class="floating-controls">
+      <button type="button" class="btn" popovertarget="displayMenu">Display</button>
+      <a class="btn" href="#contents">To Index</a>
+    </div>
+    <div id="displayMenu" class="display-menu" role="dialog" aria-label="Display settings" popover>
+      <fieldset>
+        <legend>Theme</legend>
+        <label><input type="radio" name="theme" value="system" checked> System</label>
+        <label><input type="radio" name="theme" value="light"> Light</label>
+        <label><input type="radio" name="theme" value="dark"> Dark</label>
+      </fieldset>
+      <label><input type="checkbox" name="pattern" checked> Background pattern</label>
+    </div>
     <header>
 
       <h1>The Nearly Ultimate Fallout 2 Guide</h1>
@@ -1783,112 +1794,114 @@
         one. If you absorb more radiation in the meanwhile, your current penalty
         may be replaced by a more severe one.
       </p>
-      <table>
-        <caption>
-          Here's a list of the penalties you may suffer. The rem figures are
-          rough approximations.
-        </caption>
-        <colgroup>
-          <col>
-          <col>
-          <col class="tabular">
-          <col class="tabular">
-          <col class="tabular">
-          <col class="tabular">
-          <col class="tabular">
-          <col class="tabular">
-          <col class="tabular">
-          <col class="tabular">
-        </colgroup>
-        <thead>
-          <tr>
-            <th scope="col">Rem</th>
-            <th scope="col">Message</th>
-            <th scope="col">HR</th>
-            <th scope="col">CHP</th>
-            <th scope="col">ST</th>
-            <th scope="col">PE</th>
-            <th scope="col">EN</th>
-            <th scope="col">CH</th>
-            <th scope="col">IN</th>
-            <th scope="col">AG</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>&gt;0</td>
-            <td>"very nauseous"</td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>&gt;150</td>
-            <td>"slightly fatigued"</td>
-            <td></td>
-            <td></td>
-            <td>-1</td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>&gt;300</td>
-            <td>"vomiting does not stop"</td>
-            <td>-3</td>
-            <td></td>
-            <td>-1</td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td>-1</td>
-          </tr>
-          <tr>
-            <td>&gt;450</td>
-            <td>"hair is falling out"</td>
-            <td>-5</td>
-            <td>-5</td>
-            <td>-2</td>
-            <td></td>
-            <td>-1</td>
-            <td></td>
-            <td></td>
-            <td>-2</td>
-          </tr>
-          <tr>
-            <td>&gt;600</td>
-            <td>"skin is falling off"</td>
-            <td>-10</td>
-            <td>-15</td>
-            <td>-4</td>
-            <td>-3</td>
-            <td>-3</td>
-            <td>-3</td>
-            <td>-1</td>
-            <td>-5</td>
-          </tr>
-          <tr>
-            <td>&gt;1000</td>
-            <td>"intense agony"</td>
-            <td>-10</td>
-            <td>-20</td>
-            <td>-6</td>
-            <td>-5</td>
-            <td>-5</td>
-            <td>-5</td>
-            <td>-3</td>
-            <td>-6</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table>
+          <caption>
+            Here's a list of the penalties you may suffer. The rem figures are
+            rough approximations.
+          </caption>
+          <colgroup>
+            <col>
+            <col>
+            <col class="tabular">
+            <col class="tabular">
+            <col class="tabular">
+            <col class="tabular">
+            <col class="tabular">
+            <col class="tabular">
+            <col class="tabular">
+            <col class="tabular">
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Rem</th>
+              <th scope="col">Message</th>
+              <th scope="col">HR</th>
+              <th scope="col">CHP</th>
+              <th scope="col">ST</th>
+              <th scope="col">PE</th>
+              <th scope="col">EN</th>
+              <th scope="col">CH</th>
+              <th scope="col">IN</th>
+              <th scope="col">AG</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>&gt;0</td>
+              <td>"very nauseous"</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>&gt;150</td>
+              <td>"slightly fatigued"</td>
+              <td></td>
+              <td></td>
+              <td>-1</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>&gt;300</td>
+              <td>"vomiting does not stop"</td>
+              <td>-3</td>
+              <td></td>
+              <td>-1</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>-1</td>
+            </tr>
+            <tr>
+              <td>&gt;450</td>
+              <td>"hair is falling out"</td>
+              <td>-5</td>
+              <td>-5</td>
+              <td>-2</td>
+              <td></td>
+              <td>-1</td>
+              <td></td>
+              <td></td>
+              <td>-2</td>
+            </tr>
+            <tr>
+              <td>&gt;600</td>
+              <td>"skin is falling off"</td>
+              <td>-10</td>
+              <td>-15</td>
+              <td>-4</td>
+              <td>-3</td>
+              <td>-3</td>
+              <td>-3</td>
+              <td>-1</td>
+              <td>-5</td>
+            </tr>
+            <tr>
+              <td>&gt;1000</td>
+              <td>"intense agony"</td>
+              <td>-10</td>
+              <td>-20</td>
+              <td>-6</td>
+              <td>-5</td>
+              <td>-5</td>
+              <td>-5</td>
+              <td>-3</td>
+              <td>-6</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <p>
         You will expire from your condition if any of these stats except for
@@ -11184,35 +11197,37 @@
           Instead use the computers to open and close the doors. I'll follow the
           tradition of presenting the maze like this (you enter from room 2):
         </p>
-        <table>
-          <colgroup>
-            <col class="tabular">
-            <col class="tabular">
-            <col class="tabular">
-          </colgroup>
-          <tbody>
-            <tr>
-              <td>1</td>
-              <td>2</td>
-              <td>3</td>
-            </tr>
-            <tr>
-              <td>4</td>
-              <td>5</td>
-              <td>6</td>
-            </tr>
-            <tr>
-              <td>7</td>
-              <td>8</td>
-              <td>9</td>
-            </tr>
-            <tr>
-              <td></td>
-              <td>10</td>
-              <td></td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="table-scroll">
+          <table>
+            <colgroup>
+              <col class="tabular">
+              <col class="tabular">
+              <col class="tabular">
+            </colgroup>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>2</td>
+                <td>3</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>5</td>
+                <td>6</td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td>8</td>
+                <td>9</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>10</td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <p>
           If you have the G.E.C.K. already and just want the quickest path, use
@@ -14299,159 +14314,161 @@
         (Holy Hand Grenade, deathclaw Claws) that can be found without using any
         kind of utility although they were not really meant to be.
       </div>
-      <table>
-        <caption>
-          Armour:
-        </caption>
-        <colgroup>
-          <col>
-          <col>
-          <col class="tabular">
-          <col class="tabular">
-          <col class="tabular">
-          <col class="tabular">
-        </colgroup>
-        <thead>
-          <tr>
-            <th scope="col">Name</th>
-            <th scope="col">Location</th>
-            <th scope="col">AC</th>
-            <th scope="col">DT</th>
-            <th scope="col">DR</th>
-            <th scope="col">Rad. Resist.</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Robes</th>
-            <td>New Reno (Golden Globes)</td>
-            <td>5</td>
-            <td>0</td>
-            <td>20</td>
-            <td></td>
-          </tr>
-          <tr>
-            <th scope="row">Leather Jacket</th>
-            <td>Klamath (Sulik, Sajag)</td>
-            <td>8</td>
-            <td>0</td>
-            <td>20</td>
-            <td></td>
-          </tr>
-          <tr>
-            <th scope="row">Leather Armor</th>
-            <td>Klamath (Ardin, Sajag)</td>
-            <td>15</td>
-            <td>2</td>
-            <td>25</td>
-            <td></td>
-          </tr>
-          <tr>
-            <th scope="row">Leather Armor Mark II</th>
-            <td>VC (Harry, Randal)</td>
-            <td>20</td>
-            <td>3</td>
-            <td>25</td>
-            <td></td>
-          </tr>
-          <tr>
-            <th scope="row">Combat Leather Jacket</th>
-            <td>Modoc (Balthas), New Reno</td>
-            <td>18</td>
-            <td>2</td>
-            <td>30</td>
-            <td></td>
-          </tr>
-          <tr>
-            <th scope="row">Metal Armor</th>
-            <td>Den (Rebecca), VC</td>
-            <td>10</td>
-            <td>4</td>
-            <td>30</td>
-            <td></td>
-          </tr>
-          <tr>
-            <th scope="row">Metal Armor Mark II</th>
-            <td>VC (Randal), Redding (mine)</td>
-            <td>15</td>
-            <td>4</td>
-            <td>35</td>
-            <td></td>
-          </tr>
-          <tr>
-            <th scope="row">Bridgekeeper's Robes</th>
-            <td>Bridge</td>
-            <td>20</td>
-            <td>5</td>
-            <td>40</td>
-            <td></td>
-          </tr>
-          <tr>
-            <th scope="row">Combat Armor</th>
-            <td>SAD, NCR (Duppo), Vault 15</td>
-            <td>20</td>
-            <td>5</td>
-            <td>40</td>
-            <td>20</td>
-          </tr>
-          <tr>
-            <th scope="row">Brotherhood Armor</th>
-            <td>SF (Brotherhood)</td>
-            <td>20</td>
-            <td>8</td>
-            <td>40</td>
-            <td>20</td>
-          </tr>
-          <tr>
-            <th scope="row">Combat Armor Mark II</th>
-            <td>Toxic Caves, SF (R888G)</td>
-            <td>25</td>
-            <td>6</td>
-            <td>40</td>
-            <td>20</td>
-          </tr>
-          <tr>
-            <th scope="row">Tesla Armor</th>
-            <td>SF (FD8, R888G)</td>
-            <td>15</td>
-            <td>4</td>
-            <td>20</td>
-            <td>20</td>
-          </tr>
-          <tr>
-            <th scope="row">Power Armor</th>
-            <td>MB, SF</td>
-            <td>25</td>
-            <td>12</td>
-            <td>40</td>
-            <td>30</td>
-          </tr>
-          <tr>
-            <th scope="row">Hardened Power Armor</th>
-            <td>SF (Crocket)</td>
-            <td>25</td>
-            <td>13</td>
-            <td>50</td>
-            <td>30</td>
-          </tr>
-          <tr>
-            <th scope="row">Advanced Power Armor</th>
-            <td>Navarro</td>
-            <td>30</td>
-            <td>15</td>
-            <td>55</td>
-            <td>60</td>
-          </tr>
-          <tr>
-            <th scope="row">Adv. Power Armor MKII</th>
-            <td>Enclave</td>
-            <td>35</td>
-            <td>18</td>
-            <td>60</td>
-            <td>75</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table>
+          <caption>
+            Armour:
+          </caption>
+          <colgroup>
+            <col>
+            <col>
+            <col class="tabular">
+            <col class="tabular">
+            <col class="tabular">
+            <col class="tabular">
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Location</th>
+              <th scope="col">AC</th>
+              <th scope="col">DT</th>
+              <th scope="col">DR</th>
+              <th scope="col">Rad. Resist.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Robes</th>
+              <td>New Reno (Golden Globes)</td>
+              <td>5</td>
+              <td>0</td>
+              <td>20</td>
+              <td></td>
+            </tr>
+            <tr>
+              <th scope="row">Leather Jacket</th>
+              <td>Klamath (Sulik, Sajag)</td>
+              <td>8</td>
+              <td>0</td>
+              <td>20</td>
+              <td></td>
+            </tr>
+            <tr>
+              <th scope="row">Leather Armor</th>
+              <td>Klamath (Ardin, Sajag)</td>
+              <td>15</td>
+              <td>2</td>
+              <td>25</td>
+              <td></td>
+            </tr>
+            <tr>
+              <th scope="row">Leather Armor Mark II</th>
+              <td>VC (Harry, Randal)</td>
+              <td>20</td>
+              <td>3</td>
+              <td>25</td>
+              <td></td>
+            </tr>
+            <tr>
+              <th scope="row">Combat Leather Jacket</th>
+              <td>Modoc (Balthas), New Reno</td>
+              <td>18</td>
+              <td>2</td>
+              <td>30</td>
+              <td></td>
+            </tr>
+            <tr>
+              <th scope="row">Metal Armor</th>
+              <td>Den (Rebecca), VC</td>
+              <td>10</td>
+              <td>4</td>
+              <td>30</td>
+              <td></td>
+            </tr>
+            <tr>
+              <th scope="row">Metal Armor Mark II</th>
+              <td>VC (Randal), Redding (mine)</td>
+              <td>15</td>
+              <td>4</td>
+              <td>35</td>
+              <td></td>
+            </tr>
+            <tr>
+              <th scope="row">Bridgekeeper's Robes</th>
+              <td>Bridge</td>
+              <td>20</td>
+              <td>5</td>
+              <td>40</td>
+              <td></td>
+            </tr>
+            <tr>
+              <th scope="row">Combat Armor</th>
+              <td>SAD, NCR (Duppo), Vault 15</td>
+              <td>20</td>
+              <td>5</td>
+              <td>40</td>
+              <td>20</td>
+            </tr>
+            <tr>
+              <th scope="row">Brotherhood Armor</th>
+              <td>SF (Brotherhood)</td>
+              <td>20</td>
+              <td>8</td>
+              <td>40</td>
+              <td>20</td>
+            </tr>
+            <tr>
+              <th scope="row">Combat Armor Mark II</th>
+              <td>Toxic Caves, SF (R888G)</td>
+              <td>25</td>
+              <td>6</td>
+              <td>40</td>
+              <td>20</td>
+            </tr>
+            <tr>
+              <th scope="row">Tesla Armor</th>
+              <td>SF (FD8, R888G)</td>
+              <td>15</td>
+              <td>4</td>
+              <td>20</td>
+              <td>20</td>
+            </tr>
+            <tr>
+              <th scope="row">Power Armor</th>
+              <td>MB, SF</td>
+              <td>25</td>
+              <td>12</td>
+              <td>40</td>
+              <td>30</td>
+            </tr>
+            <tr>
+              <th scope="row">Hardened Power Armor</th>
+              <td>SF (Crocket)</td>
+              <td>25</td>
+              <td>13</td>
+              <td>50</td>
+              <td>30</td>
+            </tr>
+            <tr>
+              <th scope="row">Advanced Power Armor</th>
+              <td>Navarro</td>
+              <td>30</td>
+              <td>15</td>
+              <td>55</td>
+              <td>60</td>
+            </tr>
+            <tr>
+              <th scope="row">Adv. Power Armor MKII</th>
+              <td>Enclave</td>
+              <td>35</td>
+              <td>18</td>
+              <td>60</td>
+              <td>75</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <div role="note" class="green_star">
         Damage Threshold/Damage Resistance values are given for normal damage,
         which is by far the most common damage type for most of the game. Laser
@@ -14475,933 +14492,935 @@
         The two types of Power Armor raise your ST by 3 to a maximum of 10. The
         two types of Advanced Power Armor raise your ST by 4.
       </div>
-      <table>
-        <caption>
-          Weapons:
-        </caption>
-        <colgroup>
-          <col>
-          <col>
-          <col class="tabular">
-          <col class="tabular">
-          <col class="tabular">
-          <col class="tabular">
-          <col class="tabular">
-        </colgroup>
-        <thead>
-          <tr>
-            <th scope="col">Name</th>
-            <th scope="col">Location</th>
-            <th scope="col">Damage</th>
-            <th scope="col">Ammo</th>
-            <th scope="col">Clip</th>
-            <th scope="col">AP</th>
-            <th scope="col">Skill</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Rock</td>
-            <td>Klamath</td>
-            <td>1-4</td>
-            <td></td>
-            <td></td>
-            <td>4/3</td>
-            <td>Thr/Un</td>
-          </tr>
-          <tr>
-            <td>Gold Nugget</td>
-            <td>Golgotha, Caravan encounter</td>
-            <td>3-6</td>
-            <td></td>
-            <td></td>
-            <td>4</td>
-            <td>Thr</td>
-          </tr>
-          <tr>
-            <td>Uranium Ore</td>
-            <td>BH (mine), Caravan encounter</td>
-            <td>3-6</td>
-            <td></td>
-            <td></td>
-            <td>4</td>
-            <td>Thr</td>
-          </tr>
-          <tr>
-            <td>Refined Uranium Ore</td>
-            <td>BH (refinery)</td>
-            <td>3-6</td>
-            <td></td>
-            <td></td>
-            <td>4</td>
-            <td>Thr</td>
-          </tr>
-          <tr>
-            <td>Plant Spike</td>
-            <td>Arroyo (plants)</td>
-            <td>1-2</td>
-            <td></td>
-            <td></td>
-            <td>4</td>
-            <td>Thr</td>
-          </tr>
-          <tr>
-            <td>Flare</td>
-            <td>Klamath</td>
-            <td>1-1</td>
-            <td></td>
-            <td></td>
-            <td>1</td>
-            <td>Thr</td>
-          </tr>
-          <tr>
-            <td>Throwing Knife</td>
-            <td>Klamath</td>
-            <td>3-6</td>
-            <td></td>
-            <td></td>
-            <td>5/4</td>
-            <td>Thr/Me W</td>
-          </tr>
-          <tr>
-            <td>Sharpened Pole</td>
-            <td>Temple of Trials</td>
-            <td>2-4</td>
-            <td></td>
-            <td></td>
-            <td>4/6</td>
-            <td>Me W/Thr</td>
-          </tr>
-          <tr>
-            <td>Spear</td>
-            <td>Arroyo</td>
-            <td>3-10</td>
-            <td></td>
-            <td></td>
-            <td>4/6</td>
-            <td>Me W/Thr</td>
-          </tr>
-          <tr>
-            <td>Sharpened Spear</td>
-            <td>Arroyo (Mynoc)</td>
-            <td>4-12</td>
-            <td></td>
-            <td></td>
-            <td>4/6</td>
-            <td>Me W/Thr</td>
-          </tr>
-          <tr>
-            <td>Boxing Gloves</td>
-            <td>New Reno, NCR (Duppo)</td>
-            <td>1-1</td>
-            <td></td>
-            <td></td>
-            <td>3</td>
-            <td>Un</td>
-          </tr>
-          <tr>
-            <td>Plated Boxing Gloves</td>
-            <td>New Reno (Bishop's)</td>
-            <td>2-3</td>
-            <td></td>
-            <td></td>
-            <td>3</td>
-            <td>Un</td>
-          </tr>
-          <tr>
-            <td>Brass Knuckles</td>
-            <td>Klamath</td>
-            <td>2-5</td>
-            <td></td>
-            <td></td>
-            <td>3</td>
-            <td>Un</td>
-          </tr>
-          <tr>
-            <td>Spiked Knuckles</td>
-            <td>Klamath (Duntons)</td>
-            <td>4-10</td>
-            <td></td>
-            <td></td>
-            <td>3</td>
-            <td>Un</td>
-          </tr>
-          <tr>
-            <td>Claw</td>
-            <td>NCR (pastures), V13 (Thearn, Valdis)</td>
-            <td>3-4</td>
-            <td></td>
-            <td></td>
-            <td>3</td>
-            <td>Un</td>
-          </tr>
-          <tr>
-            <td>Claw</td>
-            <td>V13 (Gruthar, Dar), Navarro (Xarn)</td>
-            <td>5-10</td>
-            <td></td>
-            <td></td>
-            <td>3</td>
-            <td>Un</td>
-          </tr>
-          <tr>
-            <td>Power Fist</td>
-            <td>BH (Francis), NCR (Duppo)</td>
-            <td>12-24</td>
-            <td>SEC</td>
-            <td>25</td>
-            <td>3</td>
-            <td>Un</td>
-          </tr>
-          <tr>
-            <td>Mega Power Fist</td>
-            <td>Upgrade, SF (R888G, tanker)</td>
-            <td>20-40</td>
-            <td>SEC</td>
-            <td>25</td>
-            <td>3</td>
-            <td>Un</td>
-          </tr>
-          <tr>
-            <td>Robo Melee Weapon 2</td>
-            <td>Enclave</td>
-            <td>15-30</td>
-            <td></td>
-            <td></td>
-            <td>3</td>
-            <td>Un</td>
-          </tr>
-          <tr>
-            <td>Switchblade</td>
-            <td>New Reno</td>
-            <td>1-5</td>
-            <td></td>
-            <td></td>
-            <td>3</td>
-            <td>Me W</td>
-          </tr>
-          <tr>
-            <td>Knife</td>
-            <td>Arroyo</td>
-            <td>1-6</td>
-            <td></td>
-            <td></td>
-            <td>3</td>
-            <td>Me W</td>
-          </tr>
-          <tr>
-            <td>Special Boxer Weapon</td>
-            <td>New Reno (boxing ring)</td>
-            <td>1-1</td>
-            <td></td>
-            <td></td>
-            <td>3</td>
-            <td>Me W</td>
-          </tr>
-          <tr>
-            <td>Club</td>
-            <td>Klamath (Sajag), Den</td>
-            <td>1-6</td>
-            <td></td>
-            <td></td>
-            <td>3</td>
-            <td>Me W</td>
-          </tr>
-          <tr>
-            <td>Wrench</td>
-            <td>VC (courtyard), Redding (McGrew's)</td>
-            <td>3-6</td>
-            <td></td>
-            <td></td>
-            <td>3</td>
-            <td>Me W</td>
-          </tr>
-          <tr>
-            <td>Crowbar</td>
-            <td>Klamath</td>
-            <td>3-10</td>
-            <td></td>
-            <td></td>
-            <td>4</td>
-            <td>Me W</td>
-          </tr>
-          <tr>
-            <td>Combat Knife</td>
-            <td>Klamath</td>
-            <td>3-10</td>
-            <td></td>
-            <td></td>
-            <td>3</td>
-            <td>Me W</td>
-          </tr>
-          <tr>
-            <td>Wakizashi Blade</td>
-            <td>Yakuza encounter</td>
-            <td>4-12</td>
-            <td></td>
-            <td></td>
-            <td>3</td>
-            <td>Me W</td>
-          </tr>
-          <tr>
-            <td>"Little Jesus"</td>
-            <td>New Reno (Little Jesus)</td>
-            <td>5-14</td>
-            <td></td>
-            <td></td>
-            <td>3</td>
-            <td>Me W</td>
-          </tr>
-          <tr>
-            <td>Louisville Slugger</td>
-            <td>New Reno (Mrs Wright)</td>
-            <td>12-30</td>
-            <td></td>
-            <td></td>
-            <td>3</td>
-            <td>Me W</td>
-          </tr>
-          <tr>
-            <td>Sledgehammer</td>
-            <td>Klamath</td>
-            <td>4-9</td>
-            <td></td>
-            <td></td>
-            <td>4/5</td>
-            <td>Me W</td>
-          </tr>
-          <tr>
-            <td>Super Sledge</td>
-            <td>NR (Eldridge), SF (R888G)</td>
-            <td>18-36</td>
-            <td></td>
-            <td></td>
-            <td>3/4</td>
-            <td>Me W</td>
-          </tr>
-          <tr>
-            <td>Ripper</td>
-            <td>BH (Steve), NCR</td>
-            <td>15-32</td>
-            <td>SEC</td>
-            <td>30</td>
-            <td>4</td>
-            <td>Me W</td>
-          </tr>
-          <tr>
-            <td>Cattle Prod</td>
-            <td>Klamath (bathhouse), Den (slave run)</td>
-            <td>12-20</td>
-            <td>SEC</td>
-            <td>20</td>
-            <td>4</td>
-            <td>Me W</td>
-          </tr>
-          <tr>
-            <td>Super Cattle Prod</td>
-            <td>Upgrade, Enclave</td>
-            <td>20-32</td>
-            <td>SEC</td>
-            <td>20</td>
-            <td>4</td>
-            <td>Me W</td>
-          </tr>
-          <tr>
-            <td>End Boss Knife</td>
-            <td>Enclave (Horrigan)</td>
-            <td>15-30</td>
-            <td></td>
-            <td></td>
-            <td>3</td>
-            <td>Me W</td>
-          </tr>
-          <tr>
-            <td>Molotov Cocktail</td>
-            <td>Klamath</td>
-            <td>8-20</td>
-            <td></td>
-            <td></td>
-            <td>5</td>
-            <td>Thr</td>
-          </tr>
-          <tr>
-            <td>Grenade (Frag)</td>
-            <td>Klamath (child), Modoc (Jo's)</td>
-            <td>20-35</td>
-            <td></td>
-            <td></td>
-            <td>4</td>
-            <td>Thr</td>
-          </tr>
-          <tr>
-            <td>Grenade (Plasma)</td>
-            <td>Den (Becky, Fred), New Reno</td>
-            <td>40-90</td>
-            <td></td>
-            <td></td>
-            <td>4</td>
-            <td>Thr</td>
-          </tr>
-          <tr>
-            <td>Grenade (Pulse)</td>
-            <td>NR (Eldridge's, Mordino's), SAD</td>
-            <td>100-150</td>
-            <td></td>
-            <td></td>
-            <td>4</td>
-            <td>Thr</td>
-          </tr>
-          <tr>
-            <td>Holy Hand Grenade</td>
-            <td>Vorpal rat cave (cheat only)</td>
-            <td>300-500</td>
-            <td></td>
-            <td></td>
-            <td>4</td>
-            <td>Thr</td>
-          </tr>
-          <tr>
-            <td>Jonny's BB Gun</td>
-            <td>Modoc (well)</td>
-            <td>1-3</td>
-            <td>BB's</td>
-            <td>100</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>Red Ryder BB Gun</td>
-            <td>NCR (Buster), trader encounter</td>
-            <td>1-3</td>
-            <td>BB's</td>
-            <td>100</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>Red Ryder LE BB Gun</td>
-            <td>SAD (Dobbs), NCR (Buster)</td>
-            <td>25-25</td>
-            <td>BB's</td>
-            <td>100</td>
-            <td>4</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>Pipe Rifle</td>
-            <td>Klamath</td>
-            <td>5-12</td>
-            <td>10mm</td>
-            <td>1</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>10mm Pistol</td>
-            <td>Klamath (Sajag, rat caves), Den</td>
-            <td>5-12</td>
-            <td>10mm</td>
-            <td>12</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>10mm SMG</td>
-            <td>Den (Tubby)</td>
-            <td>5-12</td>
-            <td>10mm</td>
-            <td>30/10</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>HK P90c</td>
-            <td>NCR (Duppo, Mira), Vault 15</td>
-            <td>12-16</td>
-            <td>10mm</td>
-            <td>24/12</td>
-            <td>4</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>Desert Eagle .44</td>
-            <td>Den (Tubby, Tyler)</td>
-            <td>10-16</td>
-            <td>.44</td>
-            <td>8</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>Desert Eagle (Exp. Mag.)</td>
-            <td>Upgrade</td>
-            <td>10-16</td>
-            <td>.44</td>
-            <td>20</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>.44 Magnum Revolver</td>
-            <td>Den (Flick), VC (Harry)</td>
-            <td>12-18</td>
-            <td>.44</td>
-            <td>6</td>
-            <td>4</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>.44 Magnum (Speed Load)</td>
-            <td>Upgrade</td>
-            <td>12-18</td>
-            <td>.44</td>
-            <td>6</td>
-            <td>4</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>14mm Pistol</td>
-            <td>Modoc (Jo), VC (Randal)</td>
-            <td>12-22</td>
-            <td>14mm</td>
-            <td>6</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>9mm Mauser</td>
-            <td>NR (Eldridge's), trader encounter</td>
-            <td>5-10</td>
-            <td>9mm</td>
-            <td>7</td>
-            <td>4</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>Needler Pistol</td>
-            <td>Stables (Myron), Redding (Marion)</td>
-            <td>12-24</td>
-            <td>Needl.</td>
-            <td>10</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>Hunting Rifle</td>
-            <td>Den (Flick, slave run)</td>
-            <td>8-20</td>
-            <td>.223</td>
-            <td>10</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>Scoped Hunting Rifle</td>
-            <td>Upgrade, BH (Marcus)</td>
-            <td>8-20</td>
-            <td>.223</td>
-            <td>10</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>.223 Pistol</td>
-            <td>NR (Eldridge), NCR (Buster), V15</td>
-            <td>20-30</td>
-            <td>.223</td>
-            <td>5</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>Sniper Rifle</td>
-            <td>NR (Eldridge), SAD, V15 (Karla)</td>
-            <td>14-34</td>
-            <td>.223</td>
-            <td>6</td>
-            <td>6</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>Shotgun</td>
-            <td>Den (Metzger), Modoc</td>
-            <td>12-22</td>
-            <td>12 ga.</td>
-            <td>2</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>Sawed-Off Shotgun</td>
-            <td>VC (Cassidy)</td>
-            <td>12-24</td>
-            <td>12 ga.</td>
-            <td>2</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>Combat Shotgun</td>
-            <td>VC (Randal, guards)</td>
-            <td>15-25</td>
-            <td>12 ga.</td>
-            <td>12/3</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>H&amp;K CAWS</td>
-            <td>Redding (Ascorti), NR (Eldridge)</td>
-            <td>15-25</td>
-            <td>12 ga.</td>
-            <td>10/5</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>Pancor Jackhammer</td>
-            <td>NR (desert transaction), NCR</td>
-            <td>18-29</td>
-            <td>12 ga.</td>
-            <td>10/5</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>Tommy Gun</td>
-            <td>New Reno</td>
-            <td>3-20</td>
-            <td>.45</td>
-            <td>50/10</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>M3A1 "Grease Gun" SMG</td>
-            <td>New Reno, Stables</td>
-            <td>10-20</td>
-            <td>.45</td>
-            <td>30/8</td>
-            <td>4</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>Assault Rifle</td>
-            <td>Ghost Farm (Vegeir)</td>
-            <td>8-16</td>
-            <td>5mm</td>
-            <td>24/8</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>Assault Rifle (Exp. Mag.)</td>
-            <td>Upgrade</td>
-            <td>8-16</td>
-            <td>5mm</td>
-            <td>100/8</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>XL70E3</td>
-            <td>Caravan encounter, SF (tanker)</td>
-            <td>12-19</td>
-            <td>5mm</td>
-            <td>20/8</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>FN FAL</td>
-            <td>VC (Randal), Gecko (Percy)</td>
-            <td>9-18</td>
-            <td>7.62mm</td>
-            <td>20/10</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>FN FAL (Night Sight)</td>
-            <td>Upgrade</td>
-            <td>9-18</td>
-            <td>7.62mm</td>
-            <td>20/10</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>FN FAL HPFA</td>
-            <td>NCR (Duppo), SF (R888G)</td>
-            <td>11-22</td>
-            <td>7.62mm</td>
-            <td>20/20</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>H&amp;K G11</td>
-            <td>Redding (Morton), NCR (Buster, Felix)</td>
-            <td>10-20</td>
-            <td>4.7mm</td>
-            <td>50/5</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>H&amp;K G11E</td>
-            <td>Snake Morton, SF, Mel</td>
-            <td>13-23</td>
-            <td>4.7mm</td>
-            <td>50/7</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>PPK12 Gauss Pistol</td>
-            <td>MB, SF (R888G)</td>
-            <td>22-32</td>
-            <td>2mm</td>
-            <td>12</td>
-            <td>4</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>M72 Gauss Rifle</td>
-            <td>NCR (Karl, Dumont), SF</td>
-            <td>32-43</td>
-            <td>2mm</td>
-            <td>20</td>
-            <td>5</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>Flame Breath</td>
-            <td>Fire gecko encounter, MB</td>
-            <td>35-50</td>
-            <td></td>
-            <td>4</td>
-            <td>6</td>
-            <td>Sm G</td>
-          </tr>
-          <tr>
-            <td>Flamer</td>
-            <td>BH (Zaius), NR (Eldridge)</td>
-            <td>45-90</td>
-            <td>Fuel</td>
-            <td>5</td>
-            <td>6</td>
-            <td>Big G</td>
-          </tr>
-          <tr>
-            <td>Improved Flamer</td>
-            <td>Upgrade</td>
-            <td>45-90</td>
-            <td>Fuel</td>
-            <td>5</td>
-            <td>6</td>
-            <td>Big G</td>
-          </tr>
-          <tr>
-            <td>Minigun</td>
-            <td>BH (Marcus, jail), NR (Eldridge)</td>
-            <td>7-11</td>
-            <td>5mm</td>
-            <td>120/40</td>
-            <td>6</td>
-            <td>Big G</td>
-          </tr>
-          <tr>
-            <td>Avenger Minigun</td>
-            <td>NCR (Buster), SF (R888G)</td>
-            <td>10-14</td>
-            <td>5mm</td>
-            <td>120/40</td>
-            <td>6</td>
-            <td>Big G</td>
-          </tr>
-          <tr>
-            <td>Vindicator Minigun</td>
-            <td>SF (R888G), Enclave</td>
-            <td>14-19</td>
-            <td>4.7mm</td>
-            <td>100/25</td>
-            <td>6</td>
-            <td>Big G</td>
-          </tr>
-          <tr>
-            <td>M60</td>
-            <td>New Reno (Eldridge), SF (FD8)</td>
-            <td>18-26</td>
-            <td>7.62mm</td>
-            <td>50/10</td>
-            <td>6</td>
-            <td>Big G</td>
-          </tr>
-          <tr>
-            <td>Light Support Weapon</td>
-            <td>NCR (Buster), SF (R888G)</td>
-            <td>20-30</td>
-            <td>.223</td>
-            <td>30/10</td>
-            <td>6</td>
-            <td>Big G</td>
-          </tr>
-          <tr>
-            <td>Bozar</td>
-            <td>NR (Eldridge), Toxic Caves</td>
-            <td>25-35</td>
-            <td>.223</td>
-            <td>30/15</td>
-            <td>6</td>
-            <td>Big G</td>
-          </tr>
-          <tr>
-            <td>Robo Rocket Launcher</td>
-            <td>Toxic Caves, SAD</td>
-            <td>10-30</td>
-            <td>Rocket</td>
-            <td>6</td>
-            <td>3</td>
-            <td>Big G</td>
-          </tr>
-          <tr>
-            <td>Rocket Launcher</td>
-            <td>NR (Eldridge), SAD, MB</td>
-            <td>35-100</td>
-            <td>Rocket</td>
-            <td>1</td>
-            <td>6</td>
-            <td>Big G</td>
-          </tr>
-          <tr>
-            <td>Laser Pistol</td>
-            <td>Toxic Caves, NR (Salvatore's)</td>
-            <td>10-22</td>
-            <td>SEC</td>
-            <td>12</td>
-            <td>5</td>
-            <td>En W</td>
-          </tr>
-          <tr>
-            <td>Magneto-Laser Pistol</td>
-            <td>Upgrade, SF (FD8)</td>
-            <td>10-22</td>
-            <td>SEC</td>
-            <td>12</td>
-            <td>5</td>
-            <td>En W</td>
-          </tr>
-          <tr>
-            <td>Plasma Pistol</td>
-            <td>Toxic Caves</td>
-            <td>15-35</td>
-            <td>SEC</td>
-            <td>16</td>
-            <td>5</td>
-            <td>En W</td>
-          </tr>
-          <tr>
-            <td>Plasma Pistol (Ext. Cap.)</td>
-            <td>Upgrade</td>
-            <td>15-35</td>
-            <td>SEC</td>
-            <td>32</td>
-            <td>5</td>
-            <td>En W</td>
-          </tr>
-          <tr>
-            <td>YK32 Pulse Pistol</td>
-            <td>SF (Brotherhood), Enclave</td>
-            <td>32-46</td>
-            <td>SEC</td>
-            <td>5</td>
-            <td>4</td>
-            <td>En W</td>
-          </tr>
-          <tr>
-            <td>Alien Blaster</td>
-            <td>Trader encounter, Enclave (maze)</td>
-            <td>30-90</td>
-            <td>SEC</td>
-            <td>30</td>
-            <td>4</td>
-            <td>En W</td>
-          </tr>
-          <tr>
-            <td>Laser Rifle</td>
-            <td>Military Base, SF (R888G)</td>
-            <td>25-50</td>
-            <td>MFC</td>
-            <td>12</td>
-            <td>5</td>
-            <td>En W</td>
-          </tr>
-          <tr>
-            <td>Laser Rifle (Ext. Cap.)</td>
-            <td>Upgrade, SF (FD8)</td>
-            <td>25-50</td>
-            <td>MFC</td>
-            <td>24</td>
-            <td>5</td>
-            <td>En W</td>
-          </tr>
-          <tr>
-            <td>Gatling Laser</td>
-            <td>SF (R888G), Enclave</td>
-            <td>20-40</td>
-            <td>MFC</td>
-            <td>30/10</td>
-            <td>6</td>
-            <td>En W</td>
-          </tr>
-          <tr>
-            <td>Plasma Rifle</td>
-            <td>SAD, Military Base, Navarro</td>
-            <td>30-65</td>
-            <td>MFC</td>
-            <td>10</td>
-            <td>5</td>
-            <td>En W</td>
-          </tr>
-          <tr>
-            <td>Turbo Plasma Rifle</td>
-            <td>Upgrade, Enclave (Granite's squad)</td>
-            <td>35-70</td>
-            <td>MFC</td>
-            <td>10</td>
-            <td>5</td>
-            <td>En W</td>
-          </tr>
-          <tr>
-            <td>YK42B Pulse Rifle</td>
-            <td>SF (Brotherhood), Enclave</td>
-            <td>54-78</td>
-            <td>MFC</td>
-            <td>10</td>
-            <td>5</td>
-            <td>En W</td>
-          </tr>
-          <tr>
-            <td>End Boss Plasma Gun</td>
-            <td>Enclave (Horrigan)</td>
-            <td>30-70</td>
-            <td>MFC</td>
-            <td>50/3</td>
-            <td>5</td>
-            <td>En W</td>
-          </tr>
-          <tr>
-            <td>Solar Scorcher</td>
-            <td>Guardian of Forever</td>
-            <td>20-60</td>
-            <td></td>
-            <td>6</td>
-            <td>4</td>
-            <td>En W</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table>
+          <caption>
+            Weapons:
+          </caption>
+          <colgroup>
+            <col>
+            <col>
+            <col class="tabular">
+            <col class="tabular">
+            <col class="tabular">
+            <col class="tabular">
+            <col class="tabular">
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Location</th>
+              <th scope="col">Damage</th>
+              <th scope="col">Ammo</th>
+              <th scope="col">Clip</th>
+              <th scope="col">AP</th>
+              <th scope="col">Skill</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Rock</td>
+              <td>Klamath</td>
+              <td>1-4</td>
+              <td></td>
+              <td></td>
+              <td>4/3</td>
+              <td>Thr/Un</td>
+            </tr>
+            <tr>
+              <td>Gold Nugget</td>
+              <td>Golgotha, Caravan encounter</td>
+              <td>3-6</td>
+              <td></td>
+              <td></td>
+              <td>4</td>
+              <td>Thr</td>
+            </tr>
+            <tr>
+              <td>Uranium Ore</td>
+              <td>BH (mine), Caravan encounter</td>
+              <td>3-6</td>
+              <td></td>
+              <td></td>
+              <td>4</td>
+              <td>Thr</td>
+            </tr>
+            <tr>
+              <td>Refined Uranium Ore</td>
+              <td>BH (refinery)</td>
+              <td>3-6</td>
+              <td></td>
+              <td></td>
+              <td>4</td>
+              <td>Thr</td>
+            </tr>
+            <tr>
+              <td>Plant Spike</td>
+              <td>Arroyo (plants)</td>
+              <td>1-2</td>
+              <td></td>
+              <td></td>
+              <td>4</td>
+              <td>Thr</td>
+            </tr>
+            <tr>
+              <td>Flare</td>
+              <td>Klamath</td>
+              <td>1-1</td>
+              <td></td>
+              <td></td>
+              <td>1</td>
+              <td>Thr</td>
+            </tr>
+            <tr>
+              <td>Throwing Knife</td>
+              <td>Klamath</td>
+              <td>3-6</td>
+              <td></td>
+              <td></td>
+              <td>5/4</td>
+              <td>Thr/Me W</td>
+            </tr>
+            <tr>
+              <td>Sharpened Pole</td>
+              <td>Temple of Trials</td>
+              <td>2-4</td>
+              <td></td>
+              <td></td>
+              <td>4/6</td>
+              <td>Me W/Thr</td>
+            </tr>
+            <tr>
+              <td>Spear</td>
+              <td>Arroyo</td>
+              <td>3-10</td>
+              <td></td>
+              <td></td>
+              <td>4/6</td>
+              <td>Me W/Thr</td>
+            </tr>
+            <tr>
+              <td>Sharpened Spear</td>
+              <td>Arroyo (Mynoc)</td>
+              <td>4-12</td>
+              <td></td>
+              <td></td>
+              <td>4/6</td>
+              <td>Me W/Thr</td>
+            </tr>
+            <tr>
+              <td>Boxing Gloves</td>
+              <td>New Reno, NCR (Duppo)</td>
+              <td>1-1</td>
+              <td></td>
+              <td></td>
+              <td>3</td>
+              <td>Un</td>
+            </tr>
+            <tr>
+              <td>Plated Boxing Gloves</td>
+              <td>New Reno (Bishop's)</td>
+              <td>2-3</td>
+              <td></td>
+              <td></td>
+              <td>3</td>
+              <td>Un</td>
+            </tr>
+            <tr>
+              <td>Brass Knuckles</td>
+              <td>Klamath</td>
+              <td>2-5</td>
+              <td></td>
+              <td></td>
+              <td>3</td>
+              <td>Un</td>
+            </tr>
+            <tr>
+              <td>Spiked Knuckles</td>
+              <td>Klamath (Duntons)</td>
+              <td>4-10</td>
+              <td></td>
+              <td></td>
+              <td>3</td>
+              <td>Un</td>
+            </tr>
+            <tr>
+              <td>Claw</td>
+              <td>NCR (pastures), V13 (Thearn, Valdis)</td>
+              <td>3-4</td>
+              <td></td>
+              <td></td>
+              <td>3</td>
+              <td>Un</td>
+            </tr>
+            <tr>
+              <td>Claw</td>
+              <td>V13 (Gruthar, Dar), Navarro (Xarn)</td>
+              <td>5-10</td>
+              <td></td>
+              <td></td>
+              <td>3</td>
+              <td>Un</td>
+            </tr>
+            <tr>
+              <td>Power Fist</td>
+              <td>BH (Francis), NCR (Duppo)</td>
+              <td>12-24</td>
+              <td>SEC</td>
+              <td>25</td>
+              <td>3</td>
+              <td>Un</td>
+            </tr>
+            <tr>
+              <td>Mega Power Fist</td>
+              <td>Upgrade, SF (R888G, tanker)</td>
+              <td>20-40</td>
+              <td>SEC</td>
+              <td>25</td>
+              <td>3</td>
+              <td>Un</td>
+            </tr>
+            <tr>
+              <td>Robo Melee Weapon 2</td>
+              <td>Enclave</td>
+              <td>15-30</td>
+              <td></td>
+              <td></td>
+              <td>3</td>
+              <td>Un</td>
+            </tr>
+            <tr>
+              <td>Switchblade</td>
+              <td>New Reno</td>
+              <td>1-5</td>
+              <td></td>
+              <td></td>
+              <td>3</td>
+              <td>Me W</td>
+            </tr>
+            <tr>
+              <td>Knife</td>
+              <td>Arroyo</td>
+              <td>1-6</td>
+              <td></td>
+              <td></td>
+              <td>3</td>
+              <td>Me W</td>
+            </tr>
+            <tr>
+              <td>Special Boxer Weapon</td>
+              <td>New Reno (boxing ring)</td>
+              <td>1-1</td>
+              <td></td>
+              <td></td>
+              <td>3</td>
+              <td>Me W</td>
+            </tr>
+            <tr>
+              <td>Club</td>
+              <td>Klamath (Sajag), Den</td>
+              <td>1-6</td>
+              <td></td>
+              <td></td>
+              <td>3</td>
+              <td>Me W</td>
+            </tr>
+            <tr>
+              <td>Wrench</td>
+              <td>VC (courtyard), Redding (McGrew's)</td>
+              <td>3-6</td>
+              <td></td>
+              <td></td>
+              <td>3</td>
+              <td>Me W</td>
+            </tr>
+            <tr>
+              <td>Crowbar</td>
+              <td>Klamath</td>
+              <td>3-10</td>
+              <td></td>
+              <td></td>
+              <td>4</td>
+              <td>Me W</td>
+            </tr>
+            <tr>
+              <td>Combat Knife</td>
+              <td>Klamath</td>
+              <td>3-10</td>
+              <td></td>
+              <td></td>
+              <td>3</td>
+              <td>Me W</td>
+            </tr>
+            <tr>
+              <td>Wakizashi Blade</td>
+              <td>Yakuza encounter</td>
+              <td>4-12</td>
+              <td></td>
+              <td></td>
+              <td>3</td>
+              <td>Me W</td>
+            </tr>
+            <tr>
+              <td>"Little Jesus"</td>
+              <td>New Reno (Little Jesus)</td>
+              <td>5-14</td>
+              <td></td>
+              <td></td>
+              <td>3</td>
+              <td>Me W</td>
+            </tr>
+            <tr>
+              <td>Louisville Slugger</td>
+              <td>New Reno (Mrs Wright)</td>
+              <td>12-30</td>
+              <td></td>
+              <td></td>
+              <td>3</td>
+              <td>Me W</td>
+            </tr>
+            <tr>
+              <td>Sledgehammer</td>
+              <td>Klamath</td>
+              <td>4-9</td>
+              <td></td>
+              <td></td>
+              <td>4/5</td>
+              <td>Me W</td>
+            </tr>
+            <tr>
+              <td>Super Sledge</td>
+              <td>NR (Eldridge), SF (R888G)</td>
+              <td>18-36</td>
+              <td></td>
+              <td></td>
+              <td>3/4</td>
+              <td>Me W</td>
+            </tr>
+            <tr>
+              <td>Ripper</td>
+              <td>BH (Steve), NCR</td>
+              <td>15-32</td>
+              <td>SEC</td>
+              <td>30</td>
+              <td>4</td>
+              <td>Me W</td>
+            </tr>
+            <tr>
+              <td>Cattle Prod</td>
+              <td>Klamath (bathhouse), Den (slave run)</td>
+              <td>12-20</td>
+              <td>SEC</td>
+              <td>20</td>
+              <td>4</td>
+              <td>Me W</td>
+            </tr>
+            <tr>
+              <td>Super Cattle Prod</td>
+              <td>Upgrade, Enclave</td>
+              <td>20-32</td>
+              <td>SEC</td>
+              <td>20</td>
+              <td>4</td>
+              <td>Me W</td>
+            </tr>
+            <tr>
+              <td>End Boss Knife</td>
+              <td>Enclave (Horrigan)</td>
+              <td>15-30</td>
+              <td></td>
+              <td></td>
+              <td>3</td>
+              <td>Me W</td>
+            </tr>
+            <tr>
+              <td>Molotov Cocktail</td>
+              <td>Klamath</td>
+              <td>8-20</td>
+              <td></td>
+              <td></td>
+              <td>5</td>
+              <td>Thr</td>
+            </tr>
+            <tr>
+              <td>Grenade (Frag)</td>
+              <td>Klamath (child), Modoc (Jo's)</td>
+              <td>20-35</td>
+              <td></td>
+              <td></td>
+              <td>4</td>
+              <td>Thr</td>
+            </tr>
+            <tr>
+              <td>Grenade (Plasma)</td>
+              <td>Den (Becky, Fred), New Reno</td>
+              <td>40-90</td>
+              <td></td>
+              <td></td>
+              <td>4</td>
+              <td>Thr</td>
+            </tr>
+            <tr>
+              <td>Grenade (Pulse)</td>
+              <td>NR (Eldridge's, Mordino's), SAD</td>
+              <td>100-150</td>
+              <td></td>
+              <td></td>
+              <td>4</td>
+              <td>Thr</td>
+            </tr>
+            <tr>
+              <td>Holy Hand Grenade</td>
+              <td>Vorpal rat cave (cheat only)</td>
+              <td>300-500</td>
+              <td></td>
+              <td></td>
+              <td>4</td>
+              <td>Thr</td>
+            </tr>
+            <tr>
+              <td>Jonny's BB Gun</td>
+              <td>Modoc (well)</td>
+              <td>1-3</td>
+              <td>BB's</td>
+              <td>100</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>Red Ryder BB Gun</td>
+              <td>NCR (Buster), trader encounter</td>
+              <td>1-3</td>
+              <td>BB's</td>
+              <td>100</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>Red Ryder LE BB Gun</td>
+              <td>SAD (Dobbs), NCR (Buster)</td>
+              <td>25-25</td>
+              <td>BB's</td>
+              <td>100</td>
+              <td>4</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>Pipe Rifle</td>
+              <td>Klamath</td>
+              <td>5-12</td>
+              <td>10mm</td>
+              <td>1</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>10mm Pistol</td>
+              <td>Klamath (Sajag, rat caves), Den</td>
+              <td>5-12</td>
+              <td>10mm</td>
+              <td>12</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>10mm SMG</td>
+              <td>Den (Tubby)</td>
+              <td>5-12</td>
+              <td>10mm</td>
+              <td>30/10</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>HK P90c</td>
+              <td>NCR (Duppo, Mira), Vault 15</td>
+              <td>12-16</td>
+              <td>10mm</td>
+              <td>24/12</td>
+              <td>4</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>Desert Eagle .44</td>
+              <td>Den (Tubby, Tyler)</td>
+              <td>10-16</td>
+              <td>.44</td>
+              <td>8</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>Desert Eagle (Exp. Mag.)</td>
+              <td>Upgrade</td>
+              <td>10-16</td>
+              <td>.44</td>
+              <td>20</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>.44 Magnum Revolver</td>
+              <td>Den (Flick), VC (Harry)</td>
+              <td>12-18</td>
+              <td>.44</td>
+              <td>6</td>
+              <td>4</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>.44 Magnum (Speed Load)</td>
+              <td>Upgrade</td>
+              <td>12-18</td>
+              <td>.44</td>
+              <td>6</td>
+              <td>4</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>14mm Pistol</td>
+              <td>Modoc (Jo), VC (Randal)</td>
+              <td>12-22</td>
+              <td>14mm</td>
+              <td>6</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>9mm Mauser</td>
+              <td>NR (Eldridge's), trader encounter</td>
+              <td>5-10</td>
+              <td>9mm</td>
+              <td>7</td>
+              <td>4</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>Needler Pistol</td>
+              <td>Stables (Myron), Redding (Marion)</td>
+              <td>12-24</td>
+              <td>Needl.</td>
+              <td>10</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>Hunting Rifle</td>
+              <td>Den (Flick, slave run)</td>
+              <td>8-20</td>
+              <td>.223</td>
+              <td>10</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>Scoped Hunting Rifle</td>
+              <td>Upgrade, BH (Marcus)</td>
+              <td>8-20</td>
+              <td>.223</td>
+              <td>10</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>.223 Pistol</td>
+              <td>NR (Eldridge), NCR (Buster), V15</td>
+              <td>20-30</td>
+              <td>.223</td>
+              <td>5</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>Sniper Rifle</td>
+              <td>NR (Eldridge), SAD, V15 (Karla)</td>
+              <td>14-34</td>
+              <td>.223</td>
+              <td>6</td>
+              <td>6</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>Shotgun</td>
+              <td>Den (Metzger), Modoc</td>
+              <td>12-22</td>
+              <td>12 ga.</td>
+              <td>2</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>Sawed-Off Shotgun</td>
+              <td>VC (Cassidy)</td>
+              <td>12-24</td>
+              <td>12 ga.</td>
+              <td>2</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>Combat Shotgun</td>
+              <td>VC (Randal, guards)</td>
+              <td>15-25</td>
+              <td>12 ga.</td>
+              <td>12/3</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>H&amp;K CAWS</td>
+              <td>Redding (Ascorti), NR (Eldridge)</td>
+              <td>15-25</td>
+              <td>12 ga.</td>
+              <td>10/5</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>Pancor Jackhammer</td>
+              <td>NR (desert transaction), NCR</td>
+              <td>18-29</td>
+              <td>12 ga.</td>
+              <td>10/5</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>Tommy Gun</td>
+              <td>New Reno</td>
+              <td>3-20</td>
+              <td>.45</td>
+              <td>50/10</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>M3A1 "Grease Gun" SMG</td>
+              <td>New Reno, Stables</td>
+              <td>10-20</td>
+              <td>.45</td>
+              <td>30/8</td>
+              <td>4</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>Assault Rifle</td>
+              <td>Ghost Farm (Vegeir)</td>
+              <td>8-16</td>
+              <td>5mm</td>
+              <td>24/8</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>Assault Rifle (Exp. Mag.)</td>
+              <td>Upgrade</td>
+              <td>8-16</td>
+              <td>5mm</td>
+              <td>100/8</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>XL70E3</td>
+              <td>Caravan encounter, SF (tanker)</td>
+              <td>12-19</td>
+              <td>5mm</td>
+              <td>20/8</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>FN FAL</td>
+              <td>VC (Randal), Gecko (Percy)</td>
+              <td>9-18</td>
+              <td>7.62mm</td>
+              <td>20/10</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>FN FAL (Night Sight)</td>
+              <td>Upgrade</td>
+              <td>9-18</td>
+              <td>7.62mm</td>
+              <td>20/10</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>FN FAL HPFA</td>
+              <td>NCR (Duppo), SF (R888G)</td>
+              <td>11-22</td>
+              <td>7.62mm</td>
+              <td>20/20</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>H&amp;K G11</td>
+              <td>Redding (Morton), NCR (Buster, Felix)</td>
+              <td>10-20</td>
+              <td>4.7mm</td>
+              <td>50/5</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>H&amp;K G11E</td>
+              <td>Snake Morton, SF, Mel</td>
+              <td>13-23</td>
+              <td>4.7mm</td>
+              <td>50/7</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>PPK12 Gauss Pistol</td>
+              <td>MB, SF (R888G)</td>
+              <td>22-32</td>
+              <td>2mm</td>
+              <td>12</td>
+              <td>4</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>M72 Gauss Rifle</td>
+              <td>NCR (Karl, Dumont), SF</td>
+              <td>32-43</td>
+              <td>2mm</td>
+              <td>20</td>
+              <td>5</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>Flame Breath</td>
+              <td>Fire gecko encounter, MB</td>
+              <td>35-50</td>
+              <td></td>
+              <td>4</td>
+              <td>6</td>
+              <td>Sm G</td>
+            </tr>
+            <tr>
+              <td>Flamer</td>
+              <td>BH (Zaius), NR (Eldridge)</td>
+              <td>45-90</td>
+              <td>Fuel</td>
+              <td>5</td>
+              <td>6</td>
+              <td>Big G</td>
+            </tr>
+            <tr>
+              <td>Improved Flamer</td>
+              <td>Upgrade</td>
+              <td>45-90</td>
+              <td>Fuel</td>
+              <td>5</td>
+              <td>6</td>
+              <td>Big G</td>
+            </tr>
+            <tr>
+              <td>Minigun</td>
+              <td>BH (Marcus, jail), NR (Eldridge)</td>
+              <td>7-11</td>
+              <td>5mm</td>
+              <td>120/40</td>
+              <td>6</td>
+              <td>Big G</td>
+            </tr>
+            <tr>
+              <td>Avenger Minigun</td>
+              <td>NCR (Buster), SF (R888G)</td>
+              <td>10-14</td>
+              <td>5mm</td>
+              <td>120/40</td>
+              <td>6</td>
+              <td>Big G</td>
+            </tr>
+            <tr>
+              <td>Vindicator Minigun</td>
+              <td>SF (R888G), Enclave</td>
+              <td>14-19</td>
+              <td>4.7mm</td>
+              <td>100/25</td>
+              <td>6</td>
+              <td>Big G</td>
+            </tr>
+            <tr>
+              <td>M60</td>
+              <td>New Reno (Eldridge), SF (FD8)</td>
+              <td>18-26</td>
+              <td>7.62mm</td>
+              <td>50/10</td>
+              <td>6</td>
+              <td>Big G</td>
+            </tr>
+            <tr>
+              <td>Light Support Weapon</td>
+              <td>NCR (Buster), SF (R888G)</td>
+              <td>20-30</td>
+              <td>.223</td>
+              <td>30/10</td>
+              <td>6</td>
+              <td>Big G</td>
+            </tr>
+            <tr>
+              <td>Bozar</td>
+              <td>NR (Eldridge), Toxic Caves</td>
+              <td>25-35</td>
+              <td>.223</td>
+              <td>30/15</td>
+              <td>6</td>
+              <td>Big G</td>
+            </tr>
+            <tr>
+              <td>Robo Rocket Launcher</td>
+              <td>Toxic Caves, SAD</td>
+              <td>10-30</td>
+              <td>Rocket</td>
+              <td>6</td>
+              <td>3</td>
+              <td>Big G</td>
+            </tr>
+            <tr>
+              <td>Rocket Launcher</td>
+              <td>NR (Eldridge), SAD, MB</td>
+              <td>35-100</td>
+              <td>Rocket</td>
+              <td>1</td>
+              <td>6</td>
+              <td>Big G</td>
+            </tr>
+            <tr>
+              <td>Laser Pistol</td>
+              <td>Toxic Caves, NR (Salvatore's)</td>
+              <td>10-22</td>
+              <td>SEC</td>
+              <td>12</td>
+              <td>5</td>
+              <td>En W</td>
+            </tr>
+            <tr>
+              <td>Magneto-Laser Pistol</td>
+              <td>Upgrade, SF (FD8)</td>
+              <td>10-22</td>
+              <td>SEC</td>
+              <td>12</td>
+              <td>5</td>
+              <td>En W</td>
+            </tr>
+            <tr>
+              <td>Plasma Pistol</td>
+              <td>Toxic Caves</td>
+              <td>15-35</td>
+              <td>SEC</td>
+              <td>16</td>
+              <td>5</td>
+              <td>En W</td>
+            </tr>
+            <tr>
+              <td>Plasma Pistol (Ext. Cap.)</td>
+              <td>Upgrade</td>
+              <td>15-35</td>
+              <td>SEC</td>
+              <td>32</td>
+              <td>5</td>
+              <td>En W</td>
+            </tr>
+            <tr>
+              <td>YK32 Pulse Pistol</td>
+              <td>SF (Brotherhood), Enclave</td>
+              <td>32-46</td>
+              <td>SEC</td>
+              <td>5</td>
+              <td>4</td>
+              <td>En W</td>
+            </tr>
+            <tr>
+              <td>Alien Blaster</td>
+              <td>Trader encounter, Enclave (maze)</td>
+              <td>30-90</td>
+              <td>SEC</td>
+              <td>30</td>
+              <td>4</td>
+              <td>En W</td>
+            </tr>
+            <tr>
+              <td>Laser Rifle</td>
+              <td>Military Base, SF (R888G)</td>
+              <td>25-50</td>
+              <td>MFC</td>
+              <td>12</td>
+              <td>5</td>
+              <td>En W</td>
+            </tr>
+            <tr>
+              <td>Laser Rifle (Ext. Cap.)</td>
+              <td>Upgrade, SF (FD8)</td>
+              <td>25-50</td>
+              <td>MFC</td>
+              <td>24</td>
+              <td>5</td>
+              <td>En W</td>
+            </tr>
+            <tr>
+              <td>Gatling Laser</td>
+              <td>SF (R888G), Enclave</td>
+              <td>20-40</td>
+              <td>MFC</td>
+              <td>30/10</td>
+              <td>6</td>
+              <td>En W</td>
+            </tr>
+            <tr>
+              <td>Plasma Rifle</td>
+              <td>SAD, Military Base, Navarro</td>
+              <td>30-65</td>
+              <td>MFC</td>
+              <td>10</td>
+              <td>5</td>
+              <td>En W</td>
+            </tr>
+            <tr>
+              <td>Turbo Plasma Rifle</td>
+              <td>Upgrade, Enclave (Granite's squad)</td>
+              <td>35-70</td>
+              <td>MFC</td>
+              <td>10</td>
+              <td>5</td>
+              <td>En W</td>
+            </tr>
+            <tr>
+              <td>YK42B Pulse Rifle</td>
+              <td>SF (Brotherhood), Enclave</td>
+              <td>54-78</td>
+              <td>MFC</td>
+              <td>10</td>
+              <td>5</td>
+              <td>En W</td>
+            </tr>
+            <tr>
+              <td>End Boss Plasma Gun</td>
+              <td>Enclave (Horrigan)</td>
+              <td>30-70</td>
+              <td>MFC</td>
+              <td>50/3</td>
+              <td>5</td>
+              <td>En W</td>
+            </tr>
+            <tr>
+              <td>Solar Scorcher</td>
+              <td>Guardian of Forever</td>
+              <td>20-60</td>
+              <td></td>
+              <td>6</td>
+              <td>4</td>
+              <td>En W</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <div role="note" class="green_star">
         Damage for ranged weapons is per successfully delivered bullet. Damage
         for <em>mêlée</em> weapons is excluding your character's Melee Damage.
@@ -15454,204 +15473,206 @@
         For punch and kick attacks, refer to the manual where they are described
         in detail. They don't go in the table since they're not items.
       </div>
-      <table>
-        <caption>
-          Ammo:
-        </caption>
-        <colgroup>
-          <col>
-          <col class="tabular">
-          <col class="tabular">
-          <col class="tabular">
-          <col>
-        </colgroup>
-        <thead>
-          <tr>
-            <th scope="col">Name</th>
-            <th scope="col">Dmg mod</th>
-            <th scope="col">AC mod</th>
-            <th scope="col">DR mod</th>
-            <th scope="col">Best weapon</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>BB's</td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td>Red Ryder LE BB Gun</td>
-          </tr>
-          <tr>
-            <td>10mm AP</td>
-            <td>1/2</td>
-            <td></td>
-            <td>-25</td>
-            <td>-</td>
-          </tr>
-          <tr>
-            <td>10mm JHP</td>
-            <td>2/1</td>
-            <td></td>
-            <td>25</td>
-            <td>HK P90c</td>
-          </tr>
-          <tr>
-            <td>.44 magnum FMJ</td>
-            <td></td>
-            <td></td>
-            <td>-20</td>
-            <td>.44 Magnum (Speed Load)</td>
-          </tr>
-          <tr>
-            <td>.44 Magnum JHP</td>
-            <td>2/1</td>
-            <td></td>
-            <td>20</td>
-            <td>.44 Magnum (Speed Load)</td>
-          </tr>
-          <tr>
-            <td>12 ga. Shotgun Shells</td>
-            <td></td>
-            <td>-10</td>
-            <td></td>
-            <td>Pancor Jackhammer</td>
-          </tr>
-          <tr>
-            <td>14mm AP</td>
-            <td>1/2</td>
-            <td></td>
-            <td>-50</td>
-            <td>-</td>
-          </tr>
-          <tr>
-            <td>.45 Caliber</td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td>M3A1 "Grease Gun" SMG</td>
-          </tr>
-          <tr>
-            <td>7.62mm</td>
-            <td></td>
-            <td>-5</td>
-            <td>-10</td>
-            <td>M60</td>
-          </tr>
-          <tr>
-            <td>9mm</td>
-            <td>1/2</td>
-            <td></td>
-            <td>10</td>
-            <td>-</td>
-          </tr>
-          <tr>
-            <td>9mm ball</td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td>-</td>
-          </tr>
-          <tr>
-            <td>5mm AP</td>
-            <td>1/2</td>
-            <td></td>
-            <td>-35</td>
-            <td>-</td>
-          </tr>
-          <tr>
-            <td>5mm JHP</td>
-            <td>2/1</td>
-            <td></td>
-            <td>35</td>
-            <td>Avenger Minigun</td>
-          </tr>
-          <tr>
-            <td>HN Needler Cartridge</td>
-            <td></td>
-            <td>-10</td>
-            <td></td>
-            <td>-</td>
-          </tr>
-          <tr>
-            <td>HN AP Needler Cartridge</td>
-            <td>2/1</td>
-            <td>-10</td>
-            <td></td>
-            <td>Needler Pistol</td>
-          </tr>
-          <tr>
-            <td>.223 FMJ</td>
-            <td></td>
-            <td>-20</td>
-            <td>-20</td>
-            <td>.223 Pistol, Sniper Rifle, Bozar</td>
-          </tr>
-          <tr>
-            <td>4.7mm Caseless</td>
-            <td>3/2</td>
-            <td>-5</td>
-            <td>-10</td>
-            <td>H&amp;K G11E, Vindicator Minigun</td>
-          </tr>
-          <tr>
-            <td>2mm EC</td>
-            <td>3/2</td>
-            <td>-30</td>
-            <td>-20</td>
-            <td>PPK12 Gauss Pistol, M72 Gauss Rifle</td>
-          </tr>
-          <tr>
-            <td>Small Energy Cell</td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td>Mega Power Fist, Alien Blaster</td>
-          </tr>
-          <tr>
-            <td>Micro Fusion Cell</td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td>Turbo Plasma Rifle, YK42B Pulse Rifle</td>
-          </tr>
-          <tr>
-            <td>Flamethrower Fuel</td>
-            <td></td>
-            <td>-20</td>
-            <td>25</td>
-            <td>(Improved) Flamer</td>
-          </tr>
-          <tr>
-            <td>Flamethrower Fuel MKII</td>
-            <td></td>
-            <td>-20</td>
-            <td></td>
-            <td>(Improved) Flamer</td>
-          </tr>
-          <tr>
-            <td>Rocket AP</td>
-            <td></td>
-            <td>-15</td>
-            <td>-50</td>
-            <td>Rocket Launcher</td>
-          </tr>
-          <tr>
-            <td>Explosive Rocket</td>
-            <td></td>
-            <td></td>
-            <td>-25</td>
-            <td>Rocket Launcher</td>
-          </tr>
-          <tr>
-            <td>Robo Rocket Ammo</td>
-            <td></td>
-            <td></td>
-            <td>-25</td>
-            <td>Rocket Launcher</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table>
+          <caption>
+            Ammo:
+          </caption>
+          <colgroup>
+            <col>
+            <col class="tabular">
+            <col class="tabular">
+            <col class="tabular">
+            <col>
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Dmg mod</th>
+              <th scope="col">AC mod</th>
+              <th scope="col">DR mod</th>
+              <th scope="col">Best weapon</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>BB's</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>Red Ryder LE BB Gun</td>
+            </tr>
+            <tr>
+              <td>10mm AP</td>
+              <td>1/2</td>
+              <td></td>
+              <td>-25</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td>10mm JHP</td>
+              <td>2/1</td>
+              <td></td>
+              <td>25</td>
+              <td>HK P90c</td>
+            </tr>
+            <tr>
+              <td>.44 magnum FMJ</td>
+              <td></td>
+              <td></td>
+              <td>-20</td>
+              <td>.44 Magnum (Speed Load)</td>
+            </tr>
+            <tr>
+              <td>.44 Magnum JHP</td>
+              <td>2/1</td>
+              <td></td>
+              <td>20</td>
+              <td>.44 Magnum (Speed Load)</td>
+            </tr>
+            <tr>
+              <td>12 ga. Shotgun Shells</td>
+              <td></td>
+              <td>-10</td>
+              <td></td>
+              <td>Pancor Jackhammer</td>
+            </tr>
+            <tr>
+              <td>14mm AP</td>
+              <td>1/2</td>
+              <td></td>
+              <td>-50</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td>.45 Caliber</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>M3A1 "Grease Gun" SMG</td>
+            </tr>
+            <tr>
+              <td>7.62mm</td>
+              <td></td>
+              <td>-5</td>
+              <td>-10</td>
+              <td>M60</td>
+            </tr>
+            <tr>
+              <td>9mm</td>
+              <td>1/2</td>
+              <td></td>
+              <td>10</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td>9mm ball</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td>5mm AP</td>
+              <td>1/2</td>
+              <td></td>
+              <td>-35</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td>5mm JHP</td>
+              <td>2/1</td>
+              <td></td>
+              <td>35</td>
+              <td>Avenger Minigun</td>
+            </tr>
+            <tr>
+              <td>HN Needler Cartridge</td>
+              <td></td>
+              <td>-10</td>
+              <td></td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td>HN AP Needler Cartridge</td>
+              <td>2/1</td>
+              <td>-10</td>
+              <td></td>
+              <td>Needler Pistol</td>
+            </tr>
+            <tr>
+              <td>.223 FMJ</td>
+              <td></td>
+              <td>-20</td>
+              <td>-20</td>
+              <td>.223 Pistol, Sniper Rifle, Bozar</td>
+            </tr>
+            <tr>
+              <td>4.7mm Caseless</td>
+              <td>3/2</td>
+              <td>-5</td>
+              <td>-10</td>
+              <td>H&amp;K G11E, Vindicator Minigun</td>
+            </tr>
+            <tr>
+              <td>2mm EC</td>
+              <td>3/2</td>
+              <td>-30</td>
+              <td>-20</td>
+              <td>PPK12 Gauss Pistol, M72 Gauss Rifle</td>
+            </tr>
+            <tr>
+              <td>Small Energy Cell</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>Mega Power Fist, Alien Blaster</td>
+            </tr>
+            <tr>
+              <td>Micro Fusion Cell</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>Turbo Plasma Rifle, YK42B Pulse Rifle</td>
+            </tr>
+            <tr>
+              <td>Flamethrower Fuel</td>
+              <td></td>
+              <td>-20</td>
+              <td>25</td>
+              <td>(Improved) Flamer</td>
+            </tr>
+            <tr>
+              <td>Flamethrower Fuel MKII</td>
+              <td></td>
+              <td>-20</td>
+              <td></td>
+              <td>(Improved) Flamer</td>
+            </tr>
+            <tr>
+              <td>Rocket AP</td>
+              <td></td>
+              <td>-15</td>
+              <td>-50</td>
+              <td>Rocket Launcher</td>
+            </tr>
+            <tr>
+              <td>Explosive Rocket</td>
+              <td></td>
+              <td></td>
+              <td>-25</td>
+              <td>Rocket Launcher</td>
+            </tr>
+            <tr>
+              <td>Robo Rocket Ammo</td>
+              <td></td>
+              <td></td>
+              <td>-25</td>
+              <td>Rocket Launcher</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <div role="note" class="green_star">
         A dash means "don't use this (unless you really, really have to)".
       </div>
@@ -15664,201 +15685,203 @@
         where you find the weapons that use them. If you want to shop for ammo,
         NCR and SF have the best shops by far.
       </div>
-      <table>
-        <caption>
-          Items which can be consumed for an effect (may also have quest use):
-        </caption>
-        <colgroup>
-          <col>
-          <col>
-          <col>
-          <col>
-        </colgroup>
-        <thead>
-          <tr>
-            <th scope="col">Name</th>
-            <th scope="col">Location</th>
-            <th scope="col">Duration</th>
-            <th scope="col">Comment</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Psycho</td>
-            <td>Den</td>
-            <td>4+4 hrs</td>
-            <td>AG +3, IN -3, DR +50</td>
-          </tr>
-          <tr>
-            <td>Buffout</td>
-            <td>Den (Tubby, grave), Modoc (Balthas')</td>
-            <td>6 hrs</td>
-            <td>ST +2, AG +2, EN +3</td>
-          </tr>
-          <tr>
-            <td>Mentats</td>
-            <td>VC (Lynette), BH (Eric, Professor)</td>
-            <td>24 hrs</td>
-            <td>IN +2, PE +2, CH +1</td>
-          </tr>
-          <tr>
-            <td>Jet</td>
-            <td>Den</td>
-            <td>5 mins</td>
-            <td>AP +2, ST +1, PE +1</td>
-          </tr>
-          <tr>
-            <td>Antidote</td>
-            <td>Temple of Trials</td>
-            <td></td>
-            <td>Poison Level -75</td>
-          </tr>
-          <tr>
-            <td>RadAway</td>
-            <td>Klamath (Sajag), Toxic Caves</td>
-            <td></td>
-            <td>Radiation Level -150</td>
-          </tr>
-          <tr>
-            <td>Rad-X</td>
-            <td>Toxic Caves</td>
-            <td>24+24 hrs</td>
-            <td>Radiation Resistance +50</td>
-          </tr>
-          <tr>
-            <td>Fruit</td>
-            <td>Arroyo</td>
-            <td></td>
-            <td>CHP +(1-4), RL +2, Myron uses</td>
-          </tr>
-          <tr>
-            <td>Healing Powder</td>
-            <td>Temple of Trials</td>
-            <td>6 hrs</td>
-            <td>Current HP +(8-18), PE -1</td>
-          </tr>
-          <tr>
-            <td>Stimpak</td>
-            <td>Klamath</td>
-            <td></td>
-            <td>Current HP +(10-20), Myron uses</td>
-          </tr>
-          <tr>
-            <td>Super Stimpak</td>
-            <td>VC (Lynette, Troy), Gecko (Harold)</td>
-            <td></td>
-            <td>Current HP +75, then -6, then -3</td>
-          </tr>
-          <tr>
-            <td>Jet Antidote</td>
-            <td>VC (Dr Troy), SF (tanker)</td>
-            <td></td>
-            <td>Cures Jet addiction</td>
-          </tr>
-          <tr>
-            <td>Hypo</td>
-            <td>Federation Shuttle</td>
-            <td></td>
-            <td>Current HP +(75-100)</td>
-          </tr>
-          <tr>
-            <td>Mutated Toe</td>
-            <td>VC (Andrew)</td>
-            <td>7 days</td>
-            <td>Maximum HP -3, Poison Level +2</td>
-          </tr>
-          <tr>
-            <td>Monument Chunk</td>
-            <td>Talking Head</td>
-            <td>1 hr</td>
-            <td>ST +3, AG +3, DR +50</td>
-          </tr>
-          <tr>
-            <td>Cookie</td>
-            <td>Modoc (Rose, Farrel), SAD</td>
-            <td>15 mins</td>
-            <td>AP +1</td>
-          </tr>
-          <tr>
-            <td>Guns and Bullets</td>
-            <td>Klamath</td>
-            <td></td>
-            <td>Raises Small Guns</td>
-          </tr>
-          <tr>
-            <td>Scout Handbook</td>
-            <td>Klamath (trapper town), VC (vault)</td>
-            <td></td>
-            <td>Raises Outdoorsman</td>
-          </tr>
-          <tr>
-            <td>Big Book of Science</td>
-            <td>VC</td>
-            <td></td>
-            <td>Raises Science</td>
-          </tr>
-          <tr>
-            <td>First Aid Book</td>
-            <td>Modoc (Grisham's), VC (Randal, vault)</td>
-            <td></td>
-            <td>Raises First Aid</td>
-          </tr>
-          <tr>
-            <td>Deans Electronics</td>
-            <td>Ghost Farm, VC</td>
-            <td></td>
-            <td>Raises Repair</td>
-          </tr>
-          <tr>
-            <td>Cat's Paw Issue #5</td>
-            <td>New Reno (Miss Kitty)</td>
-            <td></td>
-            <td>Energy Weapons +10%</td>
-          </tr>
-          <tr>
-            <td>Pip Boy Medical Enhancer</td>
-            <td>New Reno (Renesco)</td>
-            <td></td>
-            <td>Doctor +10%</td>
-          </tr>
-          <tr>
-            <td>Pip Boy Lingual Enhancer</td>
-            <td>New Reno (Mrs Bishop)</td>
-            <td></td>
-            <td>Speech +10%</td>
-          </tr>
-          <tr>
-            <td>Beer</td>
-            <td>Klamath</td>
-            <td>30 mins</td>
-            <td>PE -1</td>
-          </tr>
-          <tr>
-            <td>Booze</td>
-            <td>Klamath</td>
-            <td>30 mins</td>
-            <td>PE -1</td>
-          </tr>
-          <tr>
-            <td>Gamma Gulp Beer</td>
-            <td>Den (Ananias), Gecko</td>
-            <td>30 mins</td>
-            <td>PE -1</td>
-          </tr>
-          <tr>
-            <td>Rot Gut</td>
-            <td>Raiders</td>
-            <td>30 mins</td>
-            <td>PE -2</td>
-          </tr>
-          <tr>
-            <td>Roentgen Rum</td>
-            <td>Den (Ananias), Gecko</td>
-            <td>30 mins</td>
-            <td>PE -2</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table>
+          <caption>
+            Items which can be consumed for an effect (may also have quest use):
+          </caption>
+          <colgroup>
+            <col>
+            <col>
+            <col>
+            <col>
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Location</th>
+              <th scope="col">Duration</th>
+              <th scope="col">Comment</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Psycho</td>
+              <td>Den</td>
+              <td>4+4 hrs</td>
+              <td>AG +3, IN -3, DR +50</td>
+            </tr>
+            <tr>
+              <td>Buffout</td>
+              <td>Den (Tubby, grave), Modoc (Balthas')</td>
+              <td>6 hrs</td>
+              <td>ST +2, AG +2, EN +3</td>
+            </tr>
+            <tr>
+              <td>Mentats</td>
+              <td>VC (Lynette), BH (Eric, Professor)</td>
+              <td>24 hrs</td>
+              <td>IN +2, PE +2, CH +1</td>
+            </tr>
+            <tr>
+              <td>Jet</td>
+              <td>Den</td>
+              <td>5 mins</td>
+              <td>AP +2, ST +1, PE +1</td>
+            </tr>
+            <tr>
+              <td>Antidote</td>
+              <td>Temple of Trials</td>
+              <td></td>
+              <td>Poison Level -75</td>
+            </tr>
+            <tr>
+              <td>RadAway</td>
+              <td>Klamath (Sajag), Toxic Caves</td>
+              <td></td>
+              <td>Radiation Level -150</td>
+            </tr>
+            <tr>
+              <td>Rad-X</td>
+              <td>Toxic Caves</td>
+              <td>24+24 hrs</td>
+              <td>Radiation Resistance +50</td>
+            </tr>
+            <tr>
+              <td>Fruit</td>
+              <td>Arroyo</td>
+              <td></td>
+              <td>CHP +(1-4), RL +2, Myron uses</td>
+            </tr>
+            <tr>
+              <td>Healing Powder</td>
+              <td>Temple of Trials</td>
+              <td>6 hrs</td>
+              <td>Current HP +(8-18), PE -1</td>
+            </tr>
+            <tr>
+              <td>Stimpak</td>
+              <td>Klamath</td>
+              <td></td>
+              <td>Current HP +(10-20), Myron uses</td>
+            </tr>
+            <tr>
+              <td>Super Stimpak</td>
+              <td>VC (Lynette, Troy), Gecko (Harold)</td>
+              <td></td>
+              <td>Current HP +75, then -6, then -3</td>
+            </tr>
+            <tr>
+              <td>Jet Antidote</td>
+              <td>VC (Dr Troy), SF (tanker)</td>
+              <td></td>
+              <td>Cures Jet addiction</td>
+            </tr>
+            <tr>
+              <td>Hypo</td>
+              <td>Federation Shuttle</td>
+              <td></td>
+              <td>Current HP +(75-100)</td>
+            </tr>
+            <tr>
+              <td>Mutated Toe</td>
+              <td>VC (Andrew)</td>
+              <td>7 days</td>
+              <td>Maximum HP -3, Poison Level +2</td>
+            </tr>
+            <tr>
+              <td>Monument Chunk</td>
+              <td>Talking Head</td>
+              <td>1 hr</td>
+              <td>ST +3, AG +3, DR +50</td>
+            </tr>
+            <tr>
+              <td>Cookie</td>
+              <td>Modoc (Rose, Farrel), SAD</td>
+              <td>15 mins</td>
+              <td>AP +1</td>
+            </tr>
+            <tr>
+              <td>Guns and Bullets</td>
+              <td>Klamath</td>
+              <td></td>
+              <td>Raises Small Guns</td>
+            </tr>
+            <tr>
+              <td>Scout Handbook</td>
+              <td>Klamath (trapper town), VC (vault)</td>
+              <td></td>
+              <td>Raises Outdoorsman</td>
+            </tr>
+            <tr>
+              <td>Big Book of Science</td>
+              <td>VC</td>
+              <td></td>
+              <td>Raises Science</td>
+            </tr>
+            <tr>
+              <td>First Aid Book</td>
+              <td>Modoc (Grisham's), VC (Randal, vault)</td>
+              <td></td>
+              <td>Raises First Aid</td>
+            </tr>
+            <tr>
+              <td>Deans Electronics</td>
+              <td>Ghost Farm, VC</td>
+              <td></td>
+              <td>Raises Repair</td>
+            </tr>
+            <tr>
+              <td>Cat's Paw Issue #5</td>
+              <td>New Reno (Miss Kitty)</td>
+              <td></td>
+              <td>Energy Weapons +10%</td>
+            </tr>
+            <tr>
+              <td>Pip Boy Medical Enhancer</td>
+              <td>New Reno (Renesco)</td>
+              <td></td>
+              <td>Doctor +10%</td>
+            </tr>
+            <tr>
+              <td>Pip Boy Lingual Enhancer</td>
+              <td>New Reno (Mrs Bishop)</td>
+              <td></td>
+              <td>Speech +10%</td>
+            </tr>
+            <tr>
+              <td>Beer</td>
+              <td>Klamath</td>
+              <td>30 mins</td>
+              <td>PE -1</td>
+            </tr>
+            <tr>
+              <td>Booze</td>
+              <td>Klamath</td>
+              <td>30 mins</td>
+              <td>PE -1</td>
+            </tr>
+            <tr>
+              <td>Gamma Gulp Beer</td>
+              <td>Den (Ananias), Gecko</td>
+              <td>30 mins</td>
+              <td>PE -1</td>
+            </tr>
+            <tr>
+              <td>Rot Gut</td>
+              <td>Raiders</td>
+              <td>30 mins</td>
+              <td>PE -2</td>
+            </tr>
+            <tr>
+              <td>Roentgen Rum</td>
+              <td>Den (Ananias), Gecko</td>
+              <td>30 mins</td>
+              <td>PE -2</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <div role="note" class="green_star">
         Effects are permanent unless duration is specified. (Duration given for
         Healing Powder and Mutated Toe is for the stat penalty only.) The effect
@@ -15935,145 +15958,147 @@
         and will be described as dead. You can't talk to them in this state, but
         you can finish them off.
       </div>
-      <table>
-        <caption>
-          Items which have general use (may also have quest use):
-        </caption>
-        <colgroup>
-          <col>
-          <col>
-          <col>
-        </colgroup>
-        <thead>
-          <tr>
-            <th scope="col">Name</th>
-            <th scope="col">Location</th>
-            <th scope="col">Comment</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Bag</td>
-            <td>Modoc (rat nest)</td>
-            <td>Carry stuff!</td>
-          </tr>
-          <tr>
-            <td>Geiger Counter</td>
-            <td>VC (courtyard, vault)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Money</td>
-            <td>Arroyo</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Mirrored Shades</td>
-            <td>New Reno (Mason), Golgotha</td>
-            <td>CH +1</td>
-          </tr>
-          <tr>
-            <td>Shovel</td>
-            <td>Arroyo (village)</td>
-            <td>Loot graves</td>
-          </tr>
-          <tr>
-            <td>Broc Flower</td>
-            <td>Arroyo (wilderness)</td>
-            <td>Myron, Hakunin use</td>
-          </tr>
-          <tr>
-            <td>Empty Hypodermic</td>
-            <td>VC (Phyllis, Troy, vault), NR</td>
-            <td>Myron uses</td>
-          </tr>
-          <tr>
-            <td>Nuka-Cola</td>
-            <td>Klamath</td>
-            <td>Myron uses</td>
-          </tr>
-          <tr>
-            <td>Scorpion Tail</td>
-            <td>Temple of Trials</td>
-            <td>Myron uses</td>
-          </tr>
-          <tr>
-            <td>Xander Root</td>
-            <td>Arroyo (village, wilderness)</td>
-            <td>Myron, Hakunin use</td>
-          </tr>
-          <tr>
-            <td>Dynamite</td>
-            <td>Klamath (rat caves), Modoc (Jo)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Plastic Explosives</td>
-            <td>Temple of Trials</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>First Aid Kit</td>
-            <td>Klamath (Ardin)</td>
-            <td>First Aid +20%</td>
-          </tr>
-          <tr>
-            <td>Field Medic First Aid Kit</td>
-            <td>SF (FD8)</td>
-            <td>First Aid +40%</td>
-          </tr>
-          <tr>
-            <td>Doctor's Bag</td>
-            <td>BH (Holliday), Redding (Johnson's)</td>
-            <td>Doctor +20%</td>
-          </tr>
-          <tr>
-            <td>Paramedics Bag</td>
-            <td>Enclave</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Lockpicks</td>
-            <td>Gecko (Skeeter's)</td>
-            <td>Lockpick +20%</td>
-          </tr>
-          <tr>
-            <td>Expanded Lockpick Set</td>
-            <td>NCR (Buster), SF</td>
-            <td>Lockpick +40%</td>
-          </tr>
-          <tr>
-            <td>Electronic Lockpick</td>
-            <td>NR (Eldridge's), SF (FD8)</td>
-            <td>Lockpick +20%</td>
-          </tr>
-          <tr>
-            <td>Electronic Lockpick MKII</td>
-            <td>SF, Navarro</td>
-            <td>Lockpick +40%</td>
-          </tr>
-          <tr>
-            <td>Motion Sensor</td>
-            <td>VC (Stark, vault)</td>
-            <td>Outdoorsman +20%</td>
-          </tr>
-          <tr>
-            <td>Tool</td>
-            <td>Klamath (rat caves), Den (Smitty's)</td>
-            <td>Repair +20%</td>
-          </tr>
-          <tr>
-            <td>Super Tool Kit</td>
-            <td>Den (Smitty), VC (Val)</td>
-            <td>Repair +40%</td>
-          </tr>
-          <tr>
-            <td>Fallout 2 Hintbook</td>
-            <td>New Reno (Father Tully)</td>
-            <td>Experience and stuff</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table>
+          <caption>
+            Items which have general use (may also have quest use):
+          </caption>
+          <colgroup>
+            <col>
+            <col>
+            <col>
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Location</th>
+              <th scope="col">Comment</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Bag</td>
+              <td>Modoc (rat nest)</td>
+              <td>Carry stuff!</td>
+            </tr>
+            <tr>
+              <td>Geiger Counter</td>
+              <td>VC (courtyard, vault)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Money</td>
+              <td>Arroyo</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Mirrored Shades</td>
+              <td>New Reno (Mason), Golgotha</td>
+              <td>CH +1</td>
+            </tr>
+            <tr>
+              <td>Shovel</td>
+              <td>Arroyo (village)</td>
+              <td>Loot graves</td>
+            </tr>
+            <tr>
+              <td>Broc Flower</td>
+              <td>Arroyo (wilderness)</td>
+              <td>Myron, Hakunin use</td>
+            </tr>
+            <tr>
+              <td>Empty Hypodermic</td>
+              <td>VC (Phyllis, Troy, vault), NR</td>
+              <td>Myron uses</td>
+            </tr>
+            <tr>
+              <td>Nuka-Cola</td>
+              <td>Klamath</td>
+              <td>Myron uses</td>
+            </tr>
+            <tr>
+              <td>Scorpion Tail</td>
+              <td>Temple of Trials</td>
+              <td>Myron uses</td>
+            </tr>
+            <tr>
+              <td>Xander Root</td>
+              <td>Arroyo (village, wilderness)</td>
+              <td>Myron, Hakunin use</td>
+            </tr>
+            <tr>
+              <td>Dynamite</td>
+              <td>Klamath (rat caves), Modoc (Jo)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Plastic Explosives</td>
+              <td>Temple of Trials</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>First Aid Kit</td>
+              <td>Klamath (Ardin)</td>
+              <td>First Aid +20%</td>
+            </tr>
+            <tr>
+              <td>Field Medic First Aid Kit</td>
+              <td>SF (FD8)</td>
+              <td>First Aid +40%</td>
+            </tr>
+            <tr>
+              <td>Doctor's Bag</td>
+              <td>BH (Holliday), Redding (Johnson's)</td>
+              <td>Doctor +20%</td>
+            </tr>
+            <tr>
+              <td>Paramedics Bag</td>
+              <td>Enclave</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Lockpicks</td>
+              <td>Gecko (Skeeter's)</td>
+              <td>Lockpick +20%</td>
+            </tr>
+            <tr>
+              <td>Expanded Lockpick Set</td>
+              <td>NCR (Buster), SF</td>
+              <td>Lockpick +40%</td>
+            </tr>
+            <tr>
+              <td>Electronic Lockpick</td>
+              <td>NR (Eldridge's), SF (FD8)</td>
+              <td>Lockpick +20%</td>
+            </tr>
+            <tr>
+              <td>Electronic Lockpick MKII</td>
+              <td>SF, Navarro</td>
+              <td>Lockpick +40%</td>
+            </tr>
+            <tr>
+              <td>Motion Sensor</td>
+              <td>VC (Stark, vault)</td>
+              <td>Outdoorsman +20%</td>
+            </tr>
+            <tr>
+              <td>Tool</td>
+              <td>Klamath (rat caves), Den (Smitty's)</td>
+              <td>Repair +20%</td>
+            </tr>
+            <tr>
+              <td>Super Tool Kit</td>
+              <td>Den (Smitty), VC (Val)</td>
+              <td>Repair +40%</td>
+            </tr>
+            <tr>
+              <td>Fallout 2 Hintbook</td>
+              <td>New Reno (Father Tully)</td>
+              <td>Experience and stuff</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <div role="note" class="green_star">
         The Bag is responsible for an inventory bug which sometimes lets you
         keep items that are really supposed to disappear from your inventory,
@@ -16130,885 +16155,891 @@
         Although there are two Mirrored Shades in the game, you can only benefit
         from wearing one pair, which sort of makes sense.
       </div>
-      <table>
-        <caption>
-          Items which have one-time or one-place use (unless otherwise noted):
-        </caption>
-        <colgroup>
-          <col>
-          <col>
-          <col>
-        </colgroup>
-        <thead>
-          <tr>
-            <th scope="col">Name</th>
-            <th scope="col">Location</th>
-            <th scope="col">Comment</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Abnormal Brain</td>
-            <td>SAD</td>
-            <td>Hmm</td>
-          </tr>
-          <tr>
-            <td>Account Book</td>
-            <td>Raiders</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Angel-Eyes's Dog Tags</td>
-            <td>Raiders</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Anna's Bones</td>
-            <td>Den</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Anna's Gold Locket</td>
-            <td>Den (Joey)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Bio Med Gel</td>
-            <td>SAD</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Bishop's Holodisk</td>
-            <td>New Reno (Bishop's)</td>
-            <td>Two quests</td>
-          </tr>
-          <tr>
-            <td>Blondie's Dog Tags</td>
-            <td>Raiders</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Blue Memory Module</td>
-            <td>Navarro</td>
-            <td>Charisma</td>
-          </tr>
-          <tr>
-            <td>Blue Pass Key</td>
-            <td>Gecko (plant), Navarro</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Cat's Paw Magazine</td>
-            <td>Klamath (Duntons)</td>
-            <td>Two quests, collect 10</td>
-          </tr>
-          <tr>
-            <td>Cell Door Key</td>
-            <td>BH (jail)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Chimpanzee Brain</td>
-            <td>SAD</td>
-            <td>Never use this</td>
-          </tr>
-          <tr>
-            <td>Clifton's Eye</td>
-            <td>SAD</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Clipboard</td>
-            <td>Gecko (Harold's)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Computer Voice Module</td>
-            <td>VC (vault), New Reno (Eldridge)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Cornelius' Gold Watch</td>
-            <td>Modoc (rat nest)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Day Pass</td>
-            <td>VC (customs)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Deck of "Tragic" Cards</td>
-            <td>Klamath (Vic's)</td>
-            <td>Play in Gecko bar</td>
-          </tr>
-          <tr>
-            <td>Dixon's Eye</td>
-            <td>SAD</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Doctor's Papers</td>
-            <td>NCR (Dr Henry's)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Empty Jet Canister</td>
-            <td>New Reno (Wright's)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Enlightened One's Letter</td>
-            <td>NCR (Hubologist)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Excavator Chip</td>
-            <td>Redding (mine)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Explosive Switch</td>
-            <td>BH (Jacob)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>False Citizenship Papers</td>
-            <td>VC (Skeev)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Firewood</td>
-            <td>Klamath (trapping grounds)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Flint</td>
-            <td>Arroyo (Morlis)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Fuel Cell Controller</td>
-            <td>Gecko (Skeeter)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Fuel Cell Regulator</td>
-            <td>Klamath (trapper town)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Fuzzy Painting</td>
-            <td>NCR (doctor)</td>
-            <td>Saltbeef's</td>
-          </tr>
-          <tr>
-            <td>G.E.C.K.</td>
-            <td>Vault 13, Enclave</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Gecko Holodisk</td>
-            <td>Gecko (Gordon)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Gecko Pelt</td>
-            <td>Klamath</td>
-            <td>Entering VC</td>
-          </tr>
-          <tr>
-            <td>Golden Gecko Pelt</td>
-            <td>Klamath</td>
-            <td>Entering VC</td>
-          </tr>
-          <tr>
-            <td>Green Memory Module</td>
-            <td>Military Base</td>
-            <td>Perception</td>
-          </tr>
-          <tr>
-            <td>Howitzer Shell</td>
-            <td>SAD</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Human Brain</td>
-            <td>SAD</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Hydroelectric Part</td>
-            <td>VC (Randal)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>K-9 Motivator</td>
-            <td>Navarro</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Magic 8-Ball</td>
-            <td>NR (Bishop's), Enclave (maze)</td>
-            <td>Clues</td>
-          </tr>
-          <tr>
-            <td>Meat Jerky</td>
-            <td>Klamath</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Metal Pole</td>
-            <td>Military Base</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Mine Parts</td>
-            <td>New Reno (Renesco)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Moore's Briefcase</td>
-            <td>VC (Moore)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Mr. Nixon Doll</td>
-            <td>VC (courtyard)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Mutagenic Serum</td>
-            <td>NCR (Dr Henry)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>NavCom Parts</td>
-            <td>Vault 13</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>NCR Spy Holodisk</td>
-            <td>Vault 15</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Note from Francis</td>
-            <td>BH (underground)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Oil Can</td>
-            <td>Tin woodsman</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Oxygen Tank</td>
-            <td>New Reno (Salvatore)</td>
-            <td>Steal only</td>
-          </tr>
-          <tr>
-            <td>Part Requisition Form</td>
-            <td>Gecko (Harold's, Festus)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Password Paper</td>
-            <td>SAD</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Plasma Transformer</td>
-            <td>Gecko (Jeremy)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Poison</td>
-            <td>NCR (Jubilee's), Enclave (maze)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Poison Tank</td>
-            <td>New Reno (Mordino basement)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Presidential Access Key</td>
-            <td>Enclave</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Presidential Pass</td>
-            <td>NCR (Gunther)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Raiders Map</td>
-            <td>New Reno (Bishop's)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Ramirez Box, Closed</td>
-            <td>New Reno (Mordino)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Ramirez Box, Open</td>
-            <td>New Reno (Mordino)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Ranger's Map</td>
-            <td>NCR (Rangers)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Reactor Holodisk</td>
-            <td>Gecko (Festus)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Red Memory Module</td>
-            <td>VC (vault)</td>
-            <td>Strength</td>
-          </tr>
-          <tr>
-            <td>Red Pass Key</td>
-            <td>Gecko (plant)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Robot Motivator</td>
-            <td>SAD</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Rope</td>
-            <td>Klamath</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Rubber Boots</td>
-            <td>Klamath, Toxic Caves</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Rubber Doll</td>
-            <td>BH (Marcus')</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Slag Message</td>
-            <td>Ghost Farm (Vegeir)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Smitty's Meal</td>
-            <td>Den (Mom)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Spectacles</td>
-            <td>BH (scorpion)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Stables ID Badge</td>
-            <td>Stables</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Survey Map</td>
-            <td>Military Base</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Tanker Fob</td>
-            <td>Navarro</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Temple Key</td>
-            <td>Temple of Trials (Cameron)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>"The Lavender Flower"</td>
-            <td>Den</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Trapper Town Key</td>
-            <td>Klamath (dog, Slim)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Tuco's Dog Tags</td>
-            <td>Raiders</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Vault 15 Computer Parts</td>
-            <td>Vault 15</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Vault 15 Keycard</td>
-            <td>Vault 15 (Zeke)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Vault 15 Shack Key</td>
-            <td>Vault 15 (Phil)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Vertibird Plans</td>
-            <td>Navarro</td>
-            <td>1-3 quests</td>
-          </tr>
-          <tr>
-            <td>Vic's Radio</td>
-            <td>Klamath (Vic's)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Vic's Water Flask</td>
-            <td>Arroyo, Klamath (Vic's)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Yellow Memory Module</td>
-            <td>SAD</td>
-            <td>Intelligence</td>
-          </tr>
-          <tr>
-            <td>Yellow Pass Key</td>
-            <td>Gecko (plant, Percy's)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Westin Holodisk</td>
-            <td>NCR (Westin)</td>
-            <td></td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table>
+          <caption>
+            Items which have one-time or one-place use (unless otherwise noted):
+          </caption>
+          <colgroup>
+            <col>
+            <col>
+            <col>
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Location</th>
+              <th scope="col">Comment</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Abnormal Brain</td>
+              <td>SAD</td>
+              <td>Hmm</td>
+            </tr>
+            <tr>
+              <td>Account Book</td>
+              <td>Raiders</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Angel-Eyes's Dog Tags</td>
+              <td>Raiders</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Anna's Bones</td>
+              <td>Den</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Anna's Gold Locket</td>
+              <td>Den (Joey)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Bio Med Gel</td>
+              <td>SAD</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Bishop's Holodisk</td>
+              <td>New Reno (Bishop's)</td>
+              <td>Two quests</td>
+            </tr>
+            <tr>
+              <td>Blondie's Dog Tags</td>
+              <td>Raiders</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Blue Memory Module</td>
+              <td>Navarro</td>
+              <td>Charisma</td>
+            </tr>
+            <tr>
+              <td>Blue Pass Key</td>
+              <td>Gecko (plant), Navarro</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Cat's Paw Magazine</td>
+              <td>Klamath (Duntons)</td>
+              <td>Two quests, collect 10</td>
+            </tr>
+            <tr>
+              <td>Cell Door Key</td>
+              <td>BH (jail)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Chimpanzee Brain</td>
+              <td>SAD</td>
+              <td>Never use this</td>
+            </tr>
+            <tr>
+              <td>Clifton's Eye</td>
+              <td>SAD</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Clipboard</td>
+              <td>Gecko (Harold's)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Computer Voice Module</td>
+              <td>VC (vault), New Reno (Eldridge)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Cornelius' Gold Watch</td>
+              <td>Modoc (rat nest)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Day Pass</td>
+              <td>VC (customs)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Deck of "Tragic" Cards</td>
+              <td>Klamath (Vic's)</td>
+              <td>Play in Gecko bar</td>
+            </tr>
+            <tr>
+              <td>Dixon's Eye</td>
+              <td>SAD</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Doctor's Papers</td>
+              <td>NCR (Dr Henry's)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Empty Jet Canister</td>
+              <td>New Reno (Wright's)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Enlightened One's Letter</td>
+              <td>NCR (Hubologist)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Excavator Chip</td>
+              <td>Redding (mine)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Explosive Switch</td>
+              <td>BH (Jacob)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>False Citizenship Papers</td>
+              <td>VC (Skeev)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Firewood</td>
+              <td>Klamath (trapping grounds)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Flint</td>
+              <td>Arroyo (Morlis)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Fuel Cell Controller</td>
+              <td>Gecko (Skeeter)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Fuel Cell Regulator</td>
+              <td>Klamath (trapper town)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Fuzzy Painting</td>
+              <td>NCR (doctor)</td>
+              <td>Saltbeef's</td>
+            </tr>
+            <tr>
+              <td>G.E.C.K.</td>
+              <td>Vault 13, Enclave</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Gecko Holodisk</td>
+              <td>Gecko (Gordon)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Gecko Pelt</td>
+              <td>Klamath</td>
+              <td>Entering VC</td>
+            </tr>
+            <tr>
+              <td>Golden Gecko Pelt</td>
+              <td>Klamath</td>
+              <td>Entering VC</td>
+            </tr>
+            <tr>
+              <td>Green Memory Module</td>
+              <td>Military Base</td>
+              <td>Perception</td>
+            </tr>
+            <tr>
+              <td>Howitzer Shell</td>
+              <td>SAD</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Human Brain</td>
+              <td>SAD</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Hydroelectric Part</td>
+              <td>VC (Randal)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>K-9 Motivator</td>
+              <td>Navarro</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Magic 8-Ball</td>
+              <td>NR (Bishop's), Enclave (maze)</td>
+              <td>Clues</td>
+            </tr>
+            <tr>
+              <td>Meat Jerky</td>
+              <td>Klamath</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Metal Pole</td>
+              <td>Military Base</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Mine Parts</td>
+              <td>New Reno (Renesco)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Moore's Briefcase</td>
+              <td>VC (Moore)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Mr. Nixon Doll</td>
+              <td>VC (courtyard)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Mutagenic Serum</td>
+              <td>NCR (Dr Henry)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>NavCom Parts</td>
+              <td>Vault 13</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>NCR Spy Holodisk</td>
+              <td>Vault 15</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Note from Francis</td>
+              <td>BH (underground)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Oil Can</td>
+              <td>Tin woodsman</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Oxygen Tank</td>
+              <td>New Reno (Salvatore)</td>
+              <td>Steal only</td>
+            </tr>
+            <tr>
+              <td>Part Requisition Form</td>
+              <td>Gecko (Harold's, Festus)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Password Paper</td>
+              <td>SAD</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Plasma Transformer</td>
+              <td>Gecko (Jeremy)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Poison</td>
+              <td>NCR (Jubilee's), Enclave (maze)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Poison Tank</td>
+              <td>New Reno (Mordino basement)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Presidential Access Key</td>
+              <td>Enclave</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Presidential Pass</td>
+              <td>NCR (Gunther)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Raiders Map</td>
+              <td>New Reno (Bishop's)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Ramirez Box, Closed</td>
+              <td>New Reno (Mordino)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Ramirez Box, Open</td>
+              <td>New Reno (Mordino)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Ranger's Map</td>
+              <td>NCR (Rangers)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Reactor Holodisk</td>
+              <td>Gecko (Festus)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Red Memory Module</td>
+              <td>VC (vault)</td>
+              <td>Strength</td>
+            </tr>
+            <tr>
+              <td>Red Pass Key</td>
+              <td>Gecko (plant)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Robot Motivator</td>
+              <td>SAD</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Rope</td>
+              <td>Klamath</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Rubber Boots</td>
+              <td>Klamath, Toxic Caves</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Rubber Doll</td>
+              <td>BH (Marcus')</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Slag Message</td>
+              <td>Ghost Farm (Vegeir)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Smitty's Meal</td>
+              <td>Den (Mom)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Spectacles</td>
+              <td>BH (scorpion)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Stables ID Badge</td>
+              <td>Stables</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Survey Map</td>
+              <td>Military Base</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Tanker Fob</td>
+              <td>Navarro</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Temple Key</td>
+              <td>Temple of Trials (Cameron)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>"The Lavender Flower"</td>
+              <td>Den</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Trapper Town Key</td>
+              <td>Klamath (dog, Slim)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Tuco's Dog Tags</td>
+              <td>Raiders</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Vault 15 Computer Parts</td>
+              <td>Vault 15</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Vault 15 Keycard</td>
+              <td>Vault 15 (Zeke)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Vault 15 Shack Key</td>
+              <td>Vault 15 (Phil)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Vertibird Plans</td>
+              <td>Navarro</td>
+              <td>1-3 quests</td>
+            </tr>
+            <tr>
+              <td>Vic's Radio</td>
+              <td>Klamath (Vic's)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Vic's Water Flask</td>
+              <td>Arroyo, Klamath (Vic's)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Yellow Memory Module</td>
+              <td>SAD</td>
+              <td>Intelligence</td>
+            </tr>
+            <tr>
+              <td>Yellow Pass Key</td>
+              <td>Gecko (plant, Percy's)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Westin Holodisk</td>
+              <td>NCR (Westin)</td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <div role="note" class="red_star">
         Saltbeef Bob's painting is actually the same item as the generic Fuzzy
         Painting but with a script attached to it. Moore's Briefcase, in
         contrast, will actually be one of two identically named items depending
         on your conversation with Moore.
       </div>
-      <table>
-        <caption>
-          Items which have no (meaningful) use:
-        </caption>
-        <colgroup>
-          <col>
-          <col>
-          <col>
-        </colgroup>
-        <thead>
-          <tr>
-            <th scope="col">Name</th>
-            <th scope="col">Location</th>
-            <th scope="col">Comment</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Ball Gag</td>
-            <td>BH (Francis), Enclave</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Bottle Caps</td>
-            <td>BH (well)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Box Of Noodles</td>
-            <td>Den (Smitty, Mom's)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Broadcast Holodisk</td>
-            <td>SAD</td>
-            <td>Read only</td>
-          </tr>
-          <tr>
-            <td>Cheezy Poofs</td>
-            <td>Den (Smitty's), Gecko</td>
-            <td>Rat only</td>
-          </tr>
-          <tr>
-            <td>Chemistry Journals</td>
-            <td>SF (FD8, tanker)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Condom (Blue Package)</td>
-            <td>Raiders, Redding, New Reno</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Condom (Green Package)</td>
-            <td>Gecko, Raiders, New Reno</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Condom (Red Package)</td>
-            <td>NR (chop shop), Stables</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Cosmetics Case</td>
-            <td>VC (vault), New Reno</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Daisies</td>
-            <td>Crashed Whale</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Damaged Rubber Doll</td>
-            <td>BH (Typhon)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Deck of Cards</td>
-            <td>VC, Raiders</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Dice</td>
-            <td>VC, Raiders</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Easter Egg</td>
-            <td>New Reno (Eldridge's basement)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Evacuation Holodisk</td>
-            <td>SAD</td>
-            <td>Read only</td>
-          </tr>
-          <tr>
-            <td>Experiment Holodisk</td>
-            <td>SAD</td>
-            <td>Read only</td>
-          </tr>
-          <tr>
-            <td>Flower</td>
-            <td>Klamath</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Fuzzy Painting</td>
-            <td>Klamath (Sajag's)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Gold Tooth</td>
-            <td>New Reno (Jules), Golgotha</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Heart Pills</td>
-            <td>NCR (Jubilee's)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Hubologist Holodisk</td>
-            <td>SF (Goldmann/Cruz)</td>
-            <td>Read only</td>
-          </tr>
-          <tr>
-            <td>Iguana-on-a-stick</td>
-            <td>Klamath</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Iguana-on-a-stick</td>
-            <td>Klamath</td>
-            <td>Different picture</td>
-          </tr>
-          <tr>
-            <td>Junk</td>
-            <td>VC (Val's, vault)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Kokoweef Mine Scrip</td>
-            <td>Redding</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Lighter</td>
-            <td>Den (Rebecca's), VC (vault)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Loaded Dice</td>
-            <td>New Reno, Golgotha</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Masticator's Ear</td>
-            <td>New Reno (Jungle Gym)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>M.B. Holodisk 1</td>
-            <td>Military Base</td>
-            <td>Read only</td>
-          </tr>
-          <tr>
-            <td>M.B. Holodisk 2</td>
-            <td>Military Base</td>
-            <td>Read only</td>
-          </tr>
-          <tr>
-            <td>M.B. Holodisk 3</td>
-            <td>Military Base</td>
-            <td>Read only</td>
-          </tr>
-          <tr>
-            <td>M.B. Holodisk 4</td>
-            <td>Military Base</td>
-            <td>Read only</td>
-          </tr>
-          <tr>
-            <td>M.B. Holodisk 5</td>
-            <td>Military Base</td>
-            <td>Read only</td>
-          </tr>
-          <tr>
-            <td>Medical Holodisk</td>
-            <td>SAD</td>
-            <td>Read only</td>
-          </tr>
-          <tr>
-            <td>Medical Supplies</td>
-            <td>Enclave (maze)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Morningstar Mine Scrip</td>
-            <td>Redding, Golgotha</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Motor</td>
-            <td>Navarro</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Necklace</td>
-            <td>New Reno (Bishop's, Mrs Bishop)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>NCR History Holodisk</td>
-            <td>NR (Eldridge's), NCR (Tandi)</td>
-            <td>Read only (only NCR copy works)</td>
-          </tr>
-          <tr>
-            <td>Pack of Marked Cards</td>
-            <td>NR (Mordino's), Golgotha</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Player's Ear</td>
-            <td>New Reno (Jungle Gym)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Pocket Lint</td>
-            <td>VC (Martin), Redding (Josh)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Radio</td>
-            <td>VC (Val's, vault)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Radscorpion Limbs</td>
-            <td>Klamath (pastures), NR (CP, GG)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Ranger Pin</td>
-            <td>NCR (Rangers)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Reserved Item</td>
-            <td>Redding (Stanwell)</td>
-            <td>Bug</td>
-          </tr>
-          <tr>
-            <td>Sheriff's Badge</td>
-            <td>Redding (Marion)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Shiv</td>
-            <td>New Reno, SF</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Sierra Mission Holodisk</td>
-            <td>SAD</td>
-            <td>Read only</td>
-          </tr>
-          <tr>
-            <td>Small Dusty Box Of Some Sort</td>
-            <td>Ghost Farm, VC (vault)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Small Statuette</td>
-            <td>New Reno (Wright kids)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Talisman</td>
-            <td>Gecko</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Technical Manual</td>
-            <td>VC (Val's), NR (Eldridge's)</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Vault 13 Holodisk</td>
-            <td>NCR (Merk)</td>
-            <td>Empty location only</td>
-          </tr>
-          <tr>
-            <td>Water Chip</td>
-            <td>VC (vault), Vault 13</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Water Flask</td>
-            <td>BH (Liz), Cafe of Broken Dreams</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Yellow Reactor Keycard</td>
-            <td>Klamath (canyon)</td>
-            <td></td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table>
+          <caption>
+            Items which have no (meaningful) use:
+          </caption>
+          <colgroup>
+            <col>
+            <col>
+            <col>
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Location</th>
+              <th scope="col">Comment</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ball Gag</td>
+              <td>BH (Francis), Enclave</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Bottle Caps</td>
+              <td>BH (well)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Box Of Noodles</td>
+              <td>Den (Smitty, Mom's)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Broadcast Holodisk</td>
+              <td>SAD</td>
+              <td>Read only</td>
+            </tr>
+            <tr>
+              <td>Cheezy Poofs</td>
+              <td>Den (Smitty's), Gecko</td>
+              <td>Rat only</td>
+            </tr>
+            <tr>
+              <td>Chemistry Journals</td>
+              <td>SF (FD8, tanker)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Condom (Blue Package)</td>
+              <td>Raiders, Redding, New Reno</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Condom (Green Package)</td>
+              <td>Gecko, Raiders, New Reno</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Condom (Red Package)</td>
+              <td>NR (chop shop), Stables</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Cosmetics Case</td>
+              <td>VC (vault), New Reno</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Daisies</td>
+              <td>Crashed Whale</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Damaged Rubber Doll</td>
+              <td>BH (Typhon)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Deck of Cards</td>
+              <td>VC, Raiders</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Dice</td>
+              <td>VC, Raiders</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Easter Egg</td>
+              <td>New Reno (Eldridge's basement)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Evacuation Holodisk</td>
+              <td>SAD</td>
+              <td>Read only</td>
+            </tr>
+            <tr>
+              <td>Experiment Holodisk</td>
+              <td>SAD</td>
+              <td>Read only</td>
+            </tr>
+            <tr>
+              <td>Flower</td>
+              <td>Klamath</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Fuzzy Painting</td>
+              <td>Klamath (Sajag's)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Gold Tooth</td>
+              <td>New Reno (Jules), Golgotha</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Heart Pills</td>
+              <td>NCR (Jubilee's)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Hubologist Holodisk</td>
+              <td>SF (Goldmann/Cruz)</td>
+              <td>Read only</td>
+            </tr>
+            <tr>
+              <td>Iguana-on-a-stick</td>
+              <td>Klamath</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Iguana-on-a-stick</td>
+              <td>Klamath</td>
+              <td>Different picture</td>
+            </tr>
+            <tr>
+              <td>Junk</td>
+              <td>VC (Val's, vault)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Kokoweef Mine Scrip</td>
+              <td>Redding</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Lighter</td>
+              <td>Den (Rebecca's), VC (vault)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Loaded Dice</td>
+              <td>New Reno, Golgotha</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Masticator's Ear</td>
+              <td>New Reno (Jungle Gym)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>M.B. Holodisk 1</td>
+              <td>Military Base</td>
+              <td>Read only</td>
+            </tr>
+            <tr>
+              <td>M.B. Holodisk 2</td>
+              <td>Military Base</td>
+              <td>Read only</td>
+            </tr>
+            <tr>
+              <td>M.B. Holodisk 3</td>
+              <td>Military Base</td>
+              <td>Read only</td>
+            </tr>
+            <tr>
+              <td>M.B. Holodisk 4</td>
+              <td>Military Base</td>
+              <td>Read only</td>
+            </tr>
+            <tr>
+              <td>M.B. Holodisk 5</td>
+              <td>Military Base</td>
+              <td>Read only</td>
+            </tr>
+            <tr>
+              <td>Medical Holodisk</td>
+              <td>SAD</td>
+              <td>Read only</td>
+            </tr>
+            <tr>
+              <td>Medical Supplies</td>
+              <td>Enclave (maze)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Morningstar Mine Scrip</td>
+              <td>Redding, Golgotha</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Motor</td>
+              <td>Navarro</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Necklace</td>
+              <td>New Reno (Bishop's, Mrs Bishop)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>NCR History Holodisk</td>
+              <td>NR (Eldridge's), NCR (Tandi)</td>
+              <td>Read only (only NCR copy works)</td>
+            </tr>
+            <tr>
+              <td>Pack of Marked Cards</td>
+              <td>NR (Mordino's), Golgotha</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Player's Ear</td>
+              <td>New Reno (Jungle Gym)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Pocket Lint</td>
+              <td>VC (Martin), Redding (Josh)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Radio</td>
+              <td>VC (Val's, vault)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Radscorpion Limbs</td>
+              <td>Klamath (pastures), NR (CP, GG)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Ranger Pin</td>
+              <td>NCR (Rangers)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Reserved Item</td>
+              <td>Redding (Stanwell)</td>
+              <td>Bug</td>
+            </tr>
+            <tr>
+              <td>Sheriff's Badge</td>
+              <td>Redding (Marion)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Shiv</td>
+              <td>New Reno, SF</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Sierra Mission Holodisk</td>
+              <td>SAD</td>
+              <td>Read only</td>
+            </tr>
+            <tr>
+              <td>Small Dusty Box Of Some Sort</td>
+              <td>Ghost Farm, VC (vault)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Small Statuette</td>
+              <td>New Reno (Wright kids)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Talisman</td>
+              <td>Gecko</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Technical Manual</td>
+              <td>VC (Val's), NR (Eldridge's)</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Vault 13 Holodisk</td>
+              <td>NCR (Merk)</td>
+              <td>Empty location only</td>
+            </tr>
+            <tr>
+              <td>Water Chip</td>
+              <td>VC (vault), Vault 13</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Water Flask</td>
+              <td>BH (Liz), Cafe of Broken Dreams</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Yellow Reactor Keycard</td>
+              <td>Klamath (canyon)</td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-      <table>
-        <caption>
-          List of upgrade costs:
-        </caption>
-        <colgroup>
-          <col>
-          <col class="tabular">
-          <col class="tabular">
-          <col class="tabular">
-        </colgroup>
-        <thead>
-          <tr>
-            <th>Item</th>
-            <th>Eldridge/Skeeter</th>
-            <th>Valerie</th>
-            <th>Buster</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Desert Eagle (Exp. Mag.)</td>
-            <td>3000</td>
-            <td>1000/850</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>.44 Magnum (Speed Load)</td>
-            <td>2000</td>
-            <td>800/650</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Scoped Hunting Rifle</td>
-            <td>4000</td>
-            <td></td>
-            <td>500</td>
-          </tr>
-          <tr>
-            <td>Assault Rifle (Exp. Mag.)</td>
-            <td>6000</td>
-            <td>1500/1350</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>FN FAL (Night Sight)</td>
-            <td>12000</td>
-            <td>3500/3100</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Super Cattle Prod</td>
-            <td>3000</td>
-            <td>750/650</td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Mega Power Fist</td>
-            <td></td>
-            <td></td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Magneto-Laser Pistol</td>
-            <td></td>
-            <td></td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Plasma Pistol (Ext. Cap.)</td>
-            <td></td>
-            <td></td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Laser Rifle (Ext. Cap.)</td>
-            <td></td>
-            <td></td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Turbo Plasma Rifle</td>
-            <td></td>
-            <td></td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Improved Flamer</td>
-            <td></td>
-            <td></td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Flamethrower Fuel MKII</td>
-            <td></td>
-            <td></td>
-            <td></td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table>
+          <caption>
+            List of upgrade costs:
+          </caption>
+          <colgroup>
+            <col>
+            <col class="tabular">
+            <col class="tabular">
+            <col class="tabular">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Eldridge/Skeeter</th>
+              <th>Valerie</th>
+              <th>Buster</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Desert Eagle (Exp. Mag.)</td>
+              <td>3000</td>
+              <td>1000/850</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>.44 Magnum (Speed Load)</td>
+              <td>2000</td>
+              <td>800/650</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Scoped Hunting Rifle</td>
+              <td>4000</td>
+              <td></td>
+              <td>500</td>
+            </tr>
+            <tr>
+              <td>Assault Rifle (Exp. Mag.)</td>
+              <td>6000</td>
+              <td>1500/1350</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>FN FAL (Night Sight)</td>
+              <td>12000</td>
+              <td>3500/3100</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Super Cattle Prod</td>
+              <td>3000</td>
+              <td>750/650</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Mega Power Fist</td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Magneto-Laser Pistol</td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Plasma Pistol (Ext. Cap.)</td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Laser Rifle (Ext. Cap.)</td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Turbo Plasma Rifle</td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Improved Flamer</td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Flamethrower Fuel MKII</td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <div role="note" class="green_star">
         For Valerie, the first price listed is the "normal" price and the second
         with a CH- or Barter-based discount (beware the Cattle Prod bug). Buster
@@ -17026,63 +17057,65 @@
         thus double the amount, in case you're really that crazy about
         Flamethrower Fuel).
       </div>
-      <table>
-        <caption>
-          List of addiction effects:
-        </caption>
-        <colgroup>
-          <col>
-          <col class="tabular">
-          <col>
-          <col>
-        </colgroup>
-        <thead>
-          <tr>
-            <th scope="col">Item</th>
-            <th scope="col">Risk</th>
-            <th scope="col">Effect</th>
-            <th scope="col">Duration</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Buffout</th>
-            <td>25% (21%)</td>
-            <td>ST -2, EN -2, AG -3</td>
-            <td>7 days</td>
-          </tr>
-          <tr>
-            <th scope="row">Jet</th>
-            <td>50% (49%)</td>
-            <td>AP -2, ST -1, PE -1</td>
-            <td>Indefinitely</td>
-          </tr>
-          <tr>
-            <th scope="row">Mentats</th>
-            <td>15% (18%)</td>
-            <td>IN -3, AG -2</td>
-            <td>7 days</td>
-          </tr>
-          <tr>
-            <th scope="row">Nuka-Cola</th>
-            <td>10% (9%)</td>
-            <td>None?</td>
-            <td>7 days</td>
-          </tr>
-          <tr>
-            <th scope="row">Psycho</th>
-            <td>20% (19%)</td>
-            <td>IN -2</td>
-            <td>7 days</td>
-          </tr>
-          <tr>
-            <th scope="row">RadAway</th>
-            <td>10% (10%)</td>
-            <td>Radiation Resistance -20</td>
-            <td>7 days</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table>
+          <caption>
+            List of addiction effects:
+          </caption>
+          <colgroup>
+            <col>
+            <col class="tabular">
+            <col>
+            <col>
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col">Risk</th>
+              <th scope="col">Effect</th>
+              <th scope="col">Duration</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Buffout</th>
+              <td>25% (21%)</td>
+              <td>ST -2, EN -2, AG -3</td>
+              <td>7 days</td>
+            </tr>
+            <tr>
+              <th scope="row">Jet</th>
+              <td>50% (49%)</td>
+              <td>AP -2, ST -1, PE -1</td>
+              <td>Indefinitely</td>
+            </tr>
+            <tr>
+              <th scope="row">Mentats</th>
+              <td>15% (18%)</td>
+              <td>IN -3, AG -2</td>
+              <td>7 days</td>
+            </tr>
+            <tr>
+              <th scope="row">Nuka-Cola</th>
+              <td>10% (9%)</td>
+              <td>None?</td>
+              <td>7 days</td>
+            </tr>
+            <tr>
+              <th scope="row">Psycho</th>
+              <td>20% (19%)</td>
+              <td>IN -2</td>
+              <td>7 days</td>
+            </tr>
+            <tr>
+              <th scope="row">RadAway</th>
+              <td>10% (10%)</td>
+              <td>Radiation Resistance -20</td>
+              <td>7 days</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <div role="note" class="red_star">
         The values within parentheses are the ones I arrived at statistically
         (150 uses) before I knew you can use FIME to find the proper ones. After

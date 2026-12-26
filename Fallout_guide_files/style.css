@@ -1,7 +1,8 @@
 /* ============================================
    COLOR THEMES
    Text and link colors keep at least a 4.5:1 contrast
-   (WCAG AA) against every shade in library.gif.
+   (WCAG AA) against every shade in the
+   library background images.
    ==========================================*/
 :root {
   --link: #0058b8;
@@ -14,6 +15,9 @@
   --row-hover: rgba(132, 138, 55, 0.244);
   --kbd-background: #eeeeee;
   --kbd-border: #b4b4b4;
+  --panel-background: #ffffff;
+  --page-background: #fffbef;
+  --column-border: #efd6c6;
 }
 
 .dark {
@@ -27,13 +31,20 @@
   --row-hover: rgba(132, 138, 55, 0.3);
   --kbd-background: #3a3d37;
   --kbd-border: #8b8f86;
+  --panel-background: #2f322c;
+  --page-background: #1e201c;
+  --column-border: #3a3d37;
 
   color-scheme: dark;
 }
 
 .dark body {
-  background: #1e201c;
+  background-image: url("library_dark.gif");
   color: #ffffff;
+}
+
+.no-pattern body {
+  background-image: none;
 }
 
 /* ============================================
@@ -93,7 +104,8 @@ body {
     "liga" 1;
   font-size: 1.25rem;
   text-align: justify;
-  background-image: url("library.gif");
+  background-color: var(--page-background);
+  background-image: url("library_soft.gif");
   background-repeat: repeat;
 }
 
@@ -238,9 +250,19 @@ td {
   white-space: nowrap;
 }
 
-table {
-  margin-top: 20px;
-  margin-bottom: 20px;
+/* Wide tables scroll on their own instead of widening the page */
+.table-scroll {
+  margin: 20px 0;
+  overflow-x: auto;
+}
+
+/* On desktop, wrapping the descriptive second column is enough to make every
+   table fit. Smaller screens scroll instead, to keep the rows short. */
+@media (min-width: 992px) {
+  td:nth-child(2) {
+    white-space: normal;
+    text-align: left;
+  }
 }
 
 tbody th {
@@ -282,10 +304,13 @@ table:has(col:nth-child(10).tabular) td:nth-child(10) {
   ===========================================*/
 
 .container {
+  max-width: 100%;
   margin-right: auto;
   margin-left: auto;
   padding-left: 15px;
   padding-right: 15px;
+  /* Lets the last lines scroll clear of the floating buttons */
+  padding-bottom: 4rem;
 }
 
 @media (min-width: 768px) {
@@ -300,48 +325,117 @@ table:has(col:nth-child(10).tabular) td:nth-child(10) {
   }
 }
 
-.btn {
-  position: absolute;
-  right: 12%;
-  background-color: #efefef;
-  color: #000000;
-  font-size: 1.25rem;
-  border: 1px solid #2e6da4;
-  border-radius: 4px;
-  line-height: 1.3333333;
-  cursor: pointer;
-  padding: 2px 4px;
-  text-decoration: none;
-  margin-right: 12px;
+/* With room for margins, the text gets a plain column and the pattern
+   moves to the sides at full strength */
+@media (min-width: 1100px) {
+  body {
+    margin: 0;
+    background-image: url("library.gif");
+  }
+
+  .container {
+    width: 1006px;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    background-color: var(--page-background);
+    border: solid var(--column-border);
+    border-width: 0 1px;
+  }
+
+  .no-pattern .container {
+    border-color: transparent;
+  }
 }
 
-.btn:hover {
+.floating-controls {
+  position: fixed;
+  z-index: 1;
+  right: 5%;
+  bottom: 1%;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn {
+  padding: 0.25em;
+  background-color: #efefef;
+  color: #000000;
+  font-size: 1rem;
+  line-height: 1.3333;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid #2e6da4;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Keeps "To Index" from inheriting the link colors */
+.btn:visited {
+  color: #000000;
+}
+
+.btn:hover,
+.btn:active {
   color: #ffffff;
   background-color: #6b6b6b;
 }
 
-.to-top-container {
-  position: relative;
-}
-
-.btn-to-top {
-  position: fixed;
-  right: 5%;
-  bottom: 1%;
-  padding: 0.25em;
-  background-color: #efefef;
-  color: #000000;
-  font-size: 1.313rem;
-  border: 1px solid #2e6da4;
+.display-menu {
+  inset: auto 5% calc(1% + 2.5rem) auto;
+  margin: 0;
+  max-height: 80vh;
+  overflow: auto;
+  padding: 0.75rem 1rem;
+  background-color: var(--panel-background);
+  color: inherit;
+  font-size: 1.125rem;
+  text-align: left;
+  border: 1px solid var(--table-border);
   border-radius: 4px;
-  text-decoration: none;
 }
 
-/* Keep the button text readable instead of inheriting the link colors */
-.btn-to-top:visited,
-.btn-to-top:hover,
-.btn-to-top:active {
-  color: #000000;
+.display-menu fieldset {
+  margin: 0 0 0.5rem;
+  padding: 0;
+  border: 0;
+}
+
+.display-menu legend {
+  padding: 0;
+  font-weight: bold;
+}
+
+.display-menu label {
+  display: block;
+  padding: 0.25rem 0;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .btn {
+    font-size: 1.313rem;
+  }
+
+  .display-menu {
+    bottom: calc(1% + 3rem);
+  }
+}
+
+/* Stacked, the buttons fit beside the column (half of it is 503px, and the
+   buttons with their gap take 6.25rem) */
+@media (min-width: 1240px) {
+  .floating-controls,
+  .display-menu {
+    right: min(5%, calc(50% - 503px - 6.25rem));
+  }
+
+  .floating-controls {
+    flex-direction: column;
+  }
+
+  .display-menu {
+    bottom: calc(1% + 6rem);
+  }
 }
 
 .nowrap {

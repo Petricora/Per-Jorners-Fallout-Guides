@@ -1,4 +1,4 @@
-// Loaded in <head> without "defer" so the theme is set before the page is
+// Loaded in <head> without "defer" so the settings apply before the page is
 // first painted. Otherwise dark theme users would see a flash of light.
 (function () {
   "use strict";
@@ -6,61 +6,72 @@
   const root = document.documentElement;
   const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
 
-  // Remembers the choice for this visit even if storage is unavailable
-  let chosenTheme = readStoredTheme();
+  // Kept in memory so the menu works even if storage is unavailable
+  let theme = readSetting("theme", ["light", "dark"], "system");
+  let pattern = readSetting("pattern", ["off"], "on");
 
-  applyTheme();
+  applySettings();
 
-  systemDark.addEventListener("change", applyTheme);
+  systemDark.addEventListener("change", applySettings);
 
   document.addEventListener("DOMContentLoaded", function () {
-    updateButton();
-    getButton().addEventListener("click", toggleTheme);
+    updateMenu();
+    getMenu().addEventListener("change", handleChange);
+    getMenu().addEventListener("toggle", focusSelectedTheme);
   });
 
+  // Browsers may restore old form values when a page is reloaded
+  window.addEventListener("pageshow", updateMenu);
+
   // Accessing localStorage can throw when the browser blocks site data
-  function readStoredTheme() {
+  function readSetting(key, allowed, fallback) {
     try {
-      const theme = window.localStorage.getItem("theme");
-      return theme === "dark" || theme === "light" ? theme : null;
+      const value = window.localStorage.getItem(key);
+      return allowed.includes(value) ? value : fallback;
     } catch {
-      return null;
+      return fallback;
     }
   }
 
-  function storeTheme(theme) {
+  function storeSetting(key, value) {
     try {
-      window.localStorage.setItem("theme", theme);
+      window.localStorage.setItem(key, value);
     } catch {
-      // The theme still changes, it just won't be remembered
+      // The setting still applies, it just won't be remembered
     }
   }
 
-  function getButton() {
-    return document.querySelector("#themeButton");
+  function getMenu() {
+    return document.querySelector("#displayMenu");
   }
 
-  function isDark() {
-    return root.classList.contains("dark");
-  }
-
-  // The reader's own choice wins over the system preference
-  function applyTheme() {
-    const dark = chosenTheme ? chosenTheme === "dark" : systemDark.matches;
+  function applySettings() {
+    const dark = theme === "dark" || (theme === "system" && systemDark.matches);
     root.classList.toggle("dark", dark);
-    updateButton();
+    root.classList.toggle("no-pattern", pattern === "off");
   }
 
-  function updateButton() {
-    const button = getButton();
-    if (button) {
-      button.textContent = isDark() ? "Use light theme" : "Use dark theme";
+  function updateMenu() {
+    const menu = getMenu();
+    menu.querySelector(`[name="theme"][value="${theme}"]`).checked = true;
+    menu.querySelector('[name="pattern"]').checked = pattern === "on";
+  }
+
+  // Lets the arrow keys work as soon as the menu opens
+  function focusSelectedTheme(event) {
+    if (event.newState === "open") {
+      getMenu().querySelector('[name="theme"]:checked').focus();
     }
   }
 
-  function toggleTheme() {
-    chosenTheme = isDark() ? "light" : "dark";
-    storeTheme(chosenTheme);
-    applyTheme();
+  function handleChange(event) {
+    if (event.target.name === "theme") {
+      theme = event.target.value;
+      storeSetting("theme", theme);
+    } else {
+      pattern = event.target.checked ? "on" : "off";
+      storeSetting("pattern", pattern);
+    }
+    applySettings();
   }
 })();
