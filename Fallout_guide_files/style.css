@@ -109,6 +109,13 @@ body {
   background-repeat: repeat;
 }
 
+/* Justified text leaves wide gaps between words in narrow columns */
+@media (max-width: 767px) {
+  body {
+    text-align: left;
+  }
+}
+
 header {
   display: flex;
   flex-direction: column;
@@ -123,13 +130,14 @@ header h1 {
   margin-bottom: 5px;
 }
 
-header h2 {
+header .version {
   font-size: 1.313rem;
+  font-weight: bold;
   margin-top: 50px;
   margin-bottom: 0;
 }
 
-h2 + p {
+header .version + p {
   margin-bottom: 40px;
 }
 
@@ -438,6 +446,16 @@ table:has(col:nth-child(10).tabular) td:nth-child(10) {
   .display-menu {
     bottom: calc(1% + 6rem);
   }
+}
+
+/* Read by screen readers only, e.g. the star colors of the notes */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .nowrap {

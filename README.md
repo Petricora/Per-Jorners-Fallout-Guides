@@ -1,16 +1,21 @@
 ## The (slightly modernized) copies of Per Jorner's Ultimate Fallout 1&2 Guides
 
-A modernized edit of the excellent Fallout 1&2 guides written by Per Jorner. No changes were made to the text itself.
+A modernized edit of the excellent Fallout 1&2 guides written by Per Jorner. The guides' content is unchanged, apart from minor corrections to typos, punctuation and list formatting.
 
-Contains a backup of the original work (in the [files](https://github.com/Petricora/Per-Jorners-Fallout-1-Walkthrough/tree/master/Fallout_guide_files) folder) should its source ever be lost.  
+> [!NOTE]
+> This is an unofficial, modified edition. It is not made or endorsed by Per Jorner, who wrote the guides and holds the copyright to them. The copyright notice, included at the end of each guide, asks that copies be left unchanged. To read the originals, see the archived copies of the [Fallout 1](Fallout_guide_files/Fallout_1_original_source.html) and [Fallout 2](Fallout_guide_files/Fallout_2_original_source.html) guides.
+
+Contains a backup of the original work (in the [files](Fallout_guide_files) folder) should its source ever be lost.  
 Forked from Lemmings19's [Fallout1](https://github.com/Lemmings19/fallout-1-walkthrough) and [Fallout2](https://github.com/Lemmings19/fallout-2-walkthrough) repos.
 
 ---
-- Restored the background from the original version.
-- Justified the text body (the initial reason for this entire endeavor).
+- Restored the background from the original version, kept to the side margins on wide screens, and added a dark variant.
+- Added a Display menu for choosing the theme (system, light or dark) and turning the background off.
+- Justified the text body (the initial reason for this entire endeavor), except on phones.
 - Moved style elements from HTML to CSS.
 - Used more modern HTML conventions (e.g. `<b>` -> `<strong>`).
 - Reformatted the tables for readability.
+- Improved accessibility: stronger color contrast, and star colors that screen readers can announce.
 
 ---
 <img height="500" alt="Table Screenshot" src="https://github.com/user-attachments/assets/e11b9e26-e721-43b8-933e-618b18948dbf" />
