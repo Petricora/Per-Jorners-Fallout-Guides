@@ -306,6 +306,64 @@ table:has(col:nth-child(10).tabular) td:nth-child(10) {
   padding-left: 10px;
 }
 
+/* The changes are full sentences, so they wrap instead of scrolling */
+.version-history th,
+.version-history td {
+  vertical-align: top;
+}
+
+.version-history td:last-child {
+  white-space: normal;
+  text-align: left;
+}
+
+.version-history time {
+  white-space: nowrap;
+}
+
+/* On phones each version becomes a block: details on top, changes below */
+@media (max-width: 767px) {
+  .version-history,
+  .version-history tbody {
+    display: block;
+  }
+
+  /* Still read by screen readers */
+  .version-history thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .version-history,
+  .version-history tbody th,
+  .version-history td {
+    border: 0;
+    padding: 0;
+  }
+
+  .version-history tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1rem;
+    padding: 0.5rem;
+    border: 1px solid var(--table-border);
+  }
+
+  .version-history tbody tr + tr {
+    border-top: 0;
+  }
+
+  .version-history tbody th {
+    font-weight: bold;
+  }
+
+  .version-history td:last-child {
+    flex-basis: 100%;
+  }
+}
 
 /* ============================================
    VARIOUS
