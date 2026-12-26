@@ -1,4 +1,38 @@
 /* ============================================
+   COLOR THEMES
+   Text and link colors keep at least a 4.5:1 contrast
+   (WCAG AA) against every shade in library.gif.
+   ==========================================*/
+:root {
+  --link: #0058b8;
+  --link-visited: #7d3c98;
+  --link-hover: #0015ff;
+  --section-border: #656464;
+  --table-border: #000000;
+  --table-head: rgba(132, 138, 55, 0.167);
+  --row-even: #5f5b5b19;
+  --row-hover: rgba(132, 138, 55, 0.244);
+  --kbd-background: #eeeeee;
+  --kbd-border: #b4b4b4;
+}
+
+.dark {
+  --link: #6cb6ff;
+  --link-visited: #d2a8ff;
+  --link-hover: #a5d6ff;
+  --section-border: #8b8f86;
+  --table-border: #8b8f86;
+  --table-head: rgba(132, 138, 55, 0.4);
+  --row-even: rgba(255, 255, 255, 0.06);
+  --row-hover: rgba(132, 138, 55, 0.3);
+  --kbd-background: #3a3d37;
+  --kbd-border: #8b8f86;
+
+  background: #1e201c;
+  color: #ffffff;
+}
+
+/* ============================================
    GENERAL SETTINGS AND NAVIGATION
    ==========================================*/
 html {
@@ -15,7 +49,7 @@ html {
 
 section,
 nav {
-  border-top: 2px solid #656464;
+  border-top: 2px solid var(--section-border);
   padding-top: 20px;
   margin-top: 20px;
 }
@@ -30,19 +64,19 @@ textarea {
 }
 
 a {
-  color: #0080ff;
+  color: var(--link);
 }
 
 a:visited {
-  color: #b774cc;
+  color: var(--link-visited);
 }
 
 a:hover {
-  color: #0015ff;
+  color: var(--link-hover);
 }
 
 a:active {
-  color: #0015ff;
+  color: var(--link-hover);
 }
 
 /* ============================================
@@ -131,9 +165,9 @@ li {
 
 kbd {
   white-space: nowrap;
-  background-color: #eee;
+  background-color: var(--kbd-background);
   border-radius: 3px;
-  border: 1px solid #b4b4b4;
+  border: 1px solid var(--kbd-border);
 }
 
 code {
@@ -190,7 +224,7 @@ code {
 table,
 th,
 td {
-  border: 1px solid #000000;
+  border: 1px solid var(--table-border);
   padding-left: 2px;
   padding-right: 10px;
   border-collapse: collapse;
@@ -211,15 +245,15 @@ tbody th {
 }
 
 tbody tr:nth-child(even) {
-  background-color: #5f5b5b19;
+  background-color: var(--row-even);
 }
 
 tbody tr:hover {
-  background-color: rgba(132, 138, 55, 0.244);
+  background-color: var(--row-hover);
 }
 
 thead {
-  background-color: rgba(132, 138, 55, 0.167);
+  background-color: var(--table-head);
   text-align: left;
 }
 
@@ -279,7 +313,7 @@ table:has(col:nth-child(10).tabular) td:nth-child(10) {
 
 .btn:hover {
   color: #ffffff;
-  background-color: #777777;
+  background-color: #6b6b6b;
 }
 
 .to-top-container {
@@ -299,11 +333,17 @@ table:has(col:nth-child(10).tabular) td:nth-child(10) {
   text-decoration: none;
 }
 
-.index {
-  line-height: 1.6em;
+/* Keep the button text readable instead of inheriting the link colors */
+.btn-to-top:visited,
+.btn-to-top:hover,
+.btn-to-top:active {
+  color: #000000;
 }
 
-.dark {
-  background: #1e201c;
-  color: #ffffff;
+.nowrap {
+  white-space: nowrap;
+}
+
+.index {
+  line-height: 1.6em;
 }
