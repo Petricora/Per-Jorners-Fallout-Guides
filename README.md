@@ -18,4 +18,5 @@ Forked from Lemmings19's [Fallout1](https://github.com/Lemmings19/fallout-1-walk
 - Improved accessibility: stronger color contrast, and star colors that screen readers can announce.
 
 ---
-<img height="500" alt="Table Screenshot" src="https://github.com/user-attachments/assets/e11b9e26-e721-43b8-933e-618b18948dbf" />
+<img width="500" alt="Table screenshot" src="https://github.com/user-attachments/assets/7777183c-8727-4aa6-ba48-4ec685571781" />
+
