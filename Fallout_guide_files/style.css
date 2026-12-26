@@ -331,6 +331,8 @@ table:has(col:nth-child(10).tabular) td:nth-child(10) {
   body {
     margin: 0;
     background-image: url("library.gif");
+    /* Only the text moves while scrolling */
+    background-attachment: fixed;
   }
 
   .container {
