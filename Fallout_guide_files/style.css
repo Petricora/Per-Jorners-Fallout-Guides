@@ -490,9 +490,9 @@ table:has(col:nth-child(10).tabular) td:nth-child(10) {
   font-style: italic;
 }
 
-.card .main-link {
+/* Small enough to keep the guide titles on one line on desktop */
+.card h2 {
   font-size: 1.375rem;
-  font-weight: bold;
 }
 
 /* Lines up the last links when the quotes differ in length */
