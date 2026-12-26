@@ -5,7 +5,7 @@ A modernized edit of the excellent Fallout 1&2 guides written by Per Jorner. The
 > [!NOTE]
 > This is an unofficial, modified edition. It is not made or endorsed by Per Jorner, who wrote the guides and holds the copyright to them. The copyright notice, included at the end of each guide, asks that copies be left unchanged. To read the originals, see the archived copies of the [Fallout 1](Fallout_guide_files/Fallout_1_original_source.html) and [Fallout 2](Fallout_guide_files/Fallout_2_original_source.html) guides.
 
-Contains a backup of the original work (in the [files](Fallout_guide_files) folder) should its source ever be lost.  
+Contains a backup of the original work (in the [files](Fallout_guide_files) folder) should its source ever be lost. In the Fallout 1 backup, 14 damaged letters were restored and the encoding was changed to UTF-8.  
 Forked from Lemmings19's [Fallout1](https://github.com/Lemmings19/fallout-1-walkthrough) and [Fallout2](https://github.com/Lemmings19/fallout-2-walkthrough) repos.
 
 ---

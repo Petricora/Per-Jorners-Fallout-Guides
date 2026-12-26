@@ -199,7 +199,7 @@ code {
   white-space: nowrap;
 }
 
-/* Color-coded comments logic has been moved here */
+/* Notes marked with a colored star */
 .green_star,
 .yellow_star,
 .red_star,
