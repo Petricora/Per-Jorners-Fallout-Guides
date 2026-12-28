@@ -451,7 +451,7 @@ table:has(col:nth-child(10).tabular) td:nth-child(10) {
   cursor: pointer;
 }
 
-/* Keeps "To Index" from inheriting the link colors */
+/* Keeps "Contents" from inheriting the link colors */
 .btn:visited {
   color: #000000;
 }
@@ -462,7 +462,8 @@ table:has(col:nth-child(10).tabular) td:nth-child(10) {
   background-color: #6b6b6b;
 }
 
-.display-menu {
+.display-menu,
+.contents-menu {
   inset: auto 5% calc(1% + 2.5rem) auto;
   margin: 0;
   max-height: 80vh;
@@ -474,6 +475,44 @@ table:has(col:nth-child(10).tabular) td:nth-child(10) {
   text-align: left;
   border: 1px solid var(--table-border);
   border-radius: 4px;
+}
+
+/* Leaves the buttons and the top edge of the window visible */
+.contents-menu {
+  max-width: 90vw;
+  max-height: calc(100vh - 8rem);
+  overscroll-behavior: contain;
+  /* Keeps the scrollbar from squeezing the longest names */
+  scrollbar-gutter: stable;
+}
+
+.contents-menu ol {
+  margin: 0;
+  padding-left: 2.5rem;
+}
+
+.contents-menu > ol {
+  margin-top: 0.5rem;
+}
+
+.contents-menu li {
+  margin: 0;
+}
+
+.contents-menu a {
+  display: block;
+  padding: 0.25rem;
+}
+
+.contents-menu .title {
+  font-weight: bold;
+}
+
+/* The section being read */
+.contents-menu a[aria-current] {
+  color: inherit;
+  font-weight: bold;
+  text-decoration: none;
 }
 
 .display-menu fieldset {
@@ -498,7 +537,8 @@ table:has(col:nth-child(10).tabular) td:nth-child(10) {
     font-size: 1.313rem;
   }
 
-  .display-menu {
+  .display-menu,
+  .contents-menu {
     bottom: calc(1% + 3rem);
   }
 }
@@ -507,7 +547,8 @@ table:has(col:nth-child(10).tabular) td:nth-child(10) {
    buttons with their gap take 6.25rem) */
 @media (min-width: 1240px) {
   .floating-controls,
-  .display-menu {
+  .display-menu,
+  .contents-menu {
     right: min(5%, calc(50% - 503px - 6.25rem));
   }
 
@@ -515,12 +556,13 @@ table:has(col:nth-child(10).tabular) td:nth-child(10) {
     flex-direction: column;
   }
 
-  .display-menu {
+  .display-menu,
+  .contents-menu {
     bottom: calc(1% + 6rem);
   }
 }
 
-/* Without "To Index" below it, the menu can sit lower */
+/* Without "Contents" below it, the menu can sit lower */
 @media (min-width: 1240px) {
   .floating-controls:has(.btn:only-child) + .display-menu {
     bottom: calc(1% + 3rem);
